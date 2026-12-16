@@ -411,6 +411,14 @@ def node_action(action, payload):
     require_project_paths()
     if action == 'check':
         return inspect_node(payload['node'])
+    if action == 'reclaim-cache':
+        job = safe_job(payload['run'], payload['case'])
+        result = read_json(job / 'exit.json')
+        if not result or result.get('role') != 'client' or not result.get('success'):
+            raise RuntimeError('Refusing to reclaim cache before a successful client exit')
+        cache = job / 'work' / 'entry.data'
+        cache.unlink(missing_ok=True)
+        return {'reclaimed': not cache.exists()}
     if action == 'launch':
         with node_lock():
             job = safe_job(payload['run'], payload['case'])
@@ -755,6 +763,12 @@ def run_controller(args):
                     except Exception as exc:
                         case_summary['stats'] = {'metrics_status': 'error', 'reason': str(exc)}
                         print('Metrics collection failed: ' + str(exc), file=sys.stderr, flush=True)
+                    if case_summary.get('success') and cleaned:
+                        reclaimed = all_rpc('reclaim-cache', {'run': run, 'case': case},
+                                            nodes=[node for node, _ in COMPUTES])
+                        errors = [result['error'] for result in reclaimed.values() if 'error' in result]
+                        if errors:
+                            raise RuntimeError('Could not reclaim completed workload caches: ' + '; '.join(errors))
                 if not cleaned:
                     raise RuntimeError('Cleanup incomplete; stopping before next case')
             summary['success'] = True
