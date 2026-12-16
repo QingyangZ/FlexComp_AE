@@ -1,0 +1,5 @@
+/build/
+/results/
+/throughput-total-2x2.pdf
+__pycache__/
+*.pyc

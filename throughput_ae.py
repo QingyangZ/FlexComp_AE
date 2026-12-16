@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""Run the four archived throughput configurations and regenerate the figure."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+import fcntl
+import hashlib
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tarfile
+import time
+
+
+HERE = Path(__file__).resolve().parent
+BUILD_ROOT = HERE / "build"
+VARIANTS = {"RocksDB": 0, "dLSM": 1, "CaaSLSM": 2, "FlexComp": 1}
+NODES = ("skv-node6", "skv-node4", "skv-node3", "skv-node7")
+CONTROLLER = "skv-node7"
+MEMORY_NODE = "skv-node2"
+CONNECTION = "10.0.0.66 10.0.0.64 10.0.0.63 10.0.0.67\n10.0.0.62\n"
+CASE = "01-zipfian-update-only-t4"
+DURATION = 1800
+SSH = ("ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
+       "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no")
+ENV_KEYS = {
+    "threads": "THREADS", "workloads": "WORKLOADS", "distributions": "DISTRIBUTIONS",
+    "preload": "PRELOAD_OPS", "transactions": "TRAN_OPS", "run_seconds": "RUN_SECONDS",
+    "post_run_seconds": "POST_RUN_SECONDS", "update_rate_per_cn": "UPDATE_RATE_PER_CN",
+    "coros": "COROS", "memory": "SERVER_MEMORY_GB", "cpus": "SERVER_CPUS",
+    "timeout": "TIMEOUT_SECONDS", "log_consolidation": "FLEXCOMP_LOG_CONSOLIDATION",
+    "gc_high_water_gib": "FLEXCOMP_GC_HIGH_WATER_GIB",
+    "gc_low_water_gib": "FLEXCOMP_GC_LOW_WATER_GIB",
+    "gc_working_budget_gib": "FLEXCOMP_GC_WORKING_BUDGET_GIB",
+    "verify_gc_reads": "FLEXCOMP_VERIFY_GC_READS",
+}
+
+
+def remote(node, *command, **kwargs):
+    return subprocess.run([*SSH, node, shlex.join(map(str, command))],
+                          check=True, timeout=35, **kwargs)
+
+
+def configuration(name):
+    return json.loads((HERE / "configs" / f"{name}.json").read_text())
+
+
+def environment(config):
+    # Benchmark-specific environment variables inherited from the shell would
+    # make the archived configuration incomplete.
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith(("DLSM_", "FLEXCOMP_", "YCSB_"))}
+    for key, variable in ENV_KEYS.items():
+        if key in config:
+            value = config[key]
+            env[variable] = (" ".join(map(str, value)) if isinstance(value, list)
+                             else str(int(value)) if isinstance(value, bool)
+                             else str(value))
+    return env
+
+
+def binary_checksums(staging):
+    return {name: hashlib.sha256((staging / "build" / name).read_bytes()).hexdigest()
+            for name in ("Server", "ycsbc")}
+
+
+def build(source, staging, mode, jobs):
+    scripts = staging / "scripts"
+    scripts.mkdir(parents=True, exist_ok=True)
+    launcher = source / "scripts/flexcomp_cluster.py"
+    script = launcher.read_text()
+    script, count = re.subn(r"^ROOT = .+$", "ROOT = Path(__file__).resolve().parents[1]",
+                            script, flags=re.MULTILINE)
+    if count != 1:
+        raise ValueError(f"Cannot relocate launcher {launcher}")
+    (scripts / launcher.name).write_text(script)
+    for name in ("summarize_scan_rdma.py", "summarize_flexcomp_stats.py"):
+        helper = launcher.with_name(name)
+        if helper.exists():
+            shutil.copy2(helper, scripts / name)
+    (staging / "connection.conf").write_text(CONNECTION)
+    (staging / "ndc.h").write_text(
+        '#include "port/port_posix.h"\n#undef NEARDATACOMPACTION\n'
+        f'#define NEARDATACOMPACTION {mode}\n')
+    (staging / "ndc.cmake").write_text(
+        'set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/db/db_impl.cc"\n'
+        '  APPEND PROPERTY COMPILE_OPTIONS "-include;${CMAKE_CURRENT_LIST_DIR}/ndc.h")\n')
+    build_dir = staging / "build"
+    with (staging / "build.log").open("w") as log:
+        subprocess.run(
+            ["cmake", "-S", str(source), "-B", str(build_dir), "-G", "Ninja",
+             "-DCMAKE_BUILD_TYPE=Release",
+             f"-DCMAKE_PROJECT_TimberSaw_INCLUDE={staging / 'ndc.cmake'}"],
+            check=True, stdout=log, stderr=subprocess.STDOUT)
+        subprocess.run(
+            ["cmake", "--build", str(build_dir), "--parallel", str(jobs),
+             "--target", "Server", "ycsbc"], check=True, stdout=log, stderr=subprocess.STDOUT)
+    fingerprints = binary_checksums(staging)
+    revision = None
+    working_tree = None
+    if (HERE / ".git").exists():
+        result = subprocess.run(["git", "-C", str(HERE), "rev-parse", "HEAD"],
+                                capture_output=True, text=True)
+        if result.returncode == 0:
+            revision = result.stdout.strip()
+            working_tree = subprocess.check_output(
+                ["git", "-C", str(HERE), "status", "--short", "--", str(source)],
+                text=True).splitlines()
+    (staging / "build.json").write_text(json.dumps({
+        "source": str(source), "near_data_compaction": mode,
+        "revision": revision, "working_tree": working_tree,
+        "binary_sha256": fingerprints,
+    }, indent=2) + "\n")
+
+
+def deploy(staging, fingerprints):
+    def install(node):
+        binary = "Server" if node == MEMORY_NODE else "ycsbc"
+        relative = Path("build") / binary
+        bundle = io.BytesIO()
+        with tarfile.open(fileobj=bundle, mode="w") as archive:
+            for path in (Path("connection.conf"), Path("scripts"), relative):
+                archive.add(staging / path, arcname=str(path))
+        remote(node, "mkdir", "-p", staging)
+        remote(node, "tar", "-xf", "-", "-C", staging, input=bundle.getvalue())
+        result = remote(node, "sha256sum", staging / relative, capture_output=True, text=True)
+        if result.stdout.split()[0] != fingerprints[binary]:
+            raise ValueError(f"Binary checksum mismatch on {node}")
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(install, (MEMORY_NODE, *NODES[:-1])))
+
+
+def read_csv(node, path):
+    if node == CONTROLLER:
+        try:
+            return path.read_text()
+        except FileNotFoundError:
+            return ""
+    quoted = shlex.quote(str(path))
+    return remote(node, "sh", "-c", f"if test -f {quoted}; then cat {quoted}; fi",
+                  capture_output=True, text=True).stdout
+
+
+def rows_from_text(raw):
+    return list(csv.DictReader(raw[:raw.rfind("\n") + 1].splitlines()))
+
+
+def one_second_rates(rows, duration=DURATION):
+    rates = {}
+    for row in rows:
+        elapsed = float(row["elapsed_seconds"])
+        second = round(elapsed)
+        interval = float(row["interval_seconds"])
+        if not (1 <= second <= duration and abs(elapsed - second) < 0.5 and interval >= 0.8):
+            continue
+        rate = float(row["ops_per_second"])
+        if second in rates or not math.isfinite(rate) or rate < 0:
+            raise ValueError(f"Invalid or duplicate throughput at second {second}")
+        rates[second] = rate
+    return rates
+
+
+def report(name, samples, last_second):
+    rates = [one_second_rates(samples[node]) for node in NODES]
+    for second in range(last_second + 15, DURATION + 1, 15):
+        if not all(second in node for node in rates):
+            break
+        values = [node[second] for node in rates]
+        by_node = " | ".join(f"{node} {rate:,.0f}" for node, rate in zip(NODES, values))
+        print(f"{name} {second:4d}s | {by_node} | total {sum(values):,.0f} ops/s", flush=True)
+        last_second = second
+    return last_second
+
+
+def save_samples(output, samples):
+    columns = next((list(rows[0]) for rows in samples.values() if rows), None)
+    if columns is None:
+        return
+    with (output / "throughput-all.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["node", *columns])
+        writer.writeheader()
+        for node, rows in samples.items():
+            writer.writerows(dict(row, node=node) for row in rows)
+
+
+def run_variant(name, staging, output, config):
+    launcher = [sys.executable, str(staging / "scripts/flexcomp_cluster.py")]
+    logfile = output / "controller.log"
+    samples = {node: [] for node in NODES}
+    last_second = 0
+    run_dir = None
+    with logfile.open("w") as log, ThreadPoolExecutor(max_workers=4) as pool:
+        process = subprocess.Popen([*launcher, "run"], cwd=staging, env=environment(config),
+                                   stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            while True:
+                finished = process.poll() is not None
+                if run_dir is None:
+                    match = re.search(r"^Run: ([\w-]+)$", logfile.read_text(), re.MULTILINE)
+                    if match:
+                        run_dir = staging / "runtime" / match[1]
+                if run_dir:
+                    source = run_dir / CASE / "work/throughput.csv"
+                    pending = {node: pool.submit(read_csv, node, source) for node in NODES}
+                    for node, future in pending.items():
+                        try:
+                            samples[node] = rows_from_text(future.result())
+                        except (OSError, subprocess.SubprocessError) as exc:
+                            if finished and process.returncode == 0:
+                                raise
+                            print(f"{name} {node} throughput fetch: {exc}", file=sys.stderr)
+                    last_second = report(name, samples, last_second)
+                if finished:
+                    break
+                try:
+                    process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    pass
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                process.wait()
+            save_samples(output, samples)
+            if run_dir:
+                for file in ("parameters.json", "summary.json"):
+                    source = run_dir / file
+                    if source.exists():
+                        shutil.copy2(source, output / file)
+
+    if process.returncode != 0 or run_dir is None:
+        raise RuntimeError(f"{name} exited with code {process.returncode}; see {logfile}")
+    summary = json.loads((output / "summary.json").read_text())
+    if not summary["success"] or not summary["cleanup_complete"]:
+        raise RuntimeError(f"{name} did not complete successfully; see {logfile}")
+    read_total(output / "throughput-all.csv")
+    # Reclaim only the reproducible key cache created by this completed run.
+    cache = run_dir / CASE / "work/entry.data"
+    cache.unlink(missing_ok=True)
+    for node in NODES[:-1]:
+        remote(node, "python3", "-c",
+               "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
+               cache)
+
+
+def read_total(csv_file):
+    samples = {node: [] for node in NODES}
+    with csv_file.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            samples[row["node"]].append(row)
+    rates = {node: one_second_rates(rows) for node, rows in samples.items()}
+    seconds = range(1, DURATION + 1)
+    for node, points in rates.items():
+        missing = set(seconds) - points.keys()
+        if missing:
+            raise ValueError(f"{csv_file}: {node} missing {len(missing)} seconds, first {min(missing)}")
+    return [sum(rates[node][second] for node in NODES) / 1e6 for second in seconds]
+
+
+def plot(data_dir, output):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    series = {}
+    for name in VARIANTS:
+        folder = data_dir / name
+        csv_file = folder / "throughput-all.csv"
+        if not csv_file.exists():
+            csv_file = folder / CASE / csv_file.name
+        series[name] = read_total(csv_file)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
+                         "pdf.fonttype": 42})
+    fig, axes = plt.subplots(2, 2, figsize=(10, 6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.09, right=0.96, bottom=0.145, top=0.92,
+                        wspace=0.18, hspace=0.25)
+    upper = max(8.75, max(max(values) for values in series.values()) * 1.12)
+    for ax, (name, values) in zip(axes.flat, series.items()):
+        average = sum(values) / DURATION
+        ax.plot(range(1, DURATION + 1), values, color="#17648a", linewidth=0.65)
+        ax.axhline(average, color="#ae4b25", linestyle=(0, (5, 3)), linewidth=1.05)
+        ax.annotate(f"{average:.2f} MOPS", xy=(0.98, average),
+                    xycoords=ax.get_yaxis_transform(), xytext=(0, 4),
+                    textcoords="offset points", ha="right", va="bottom",
+                    fontsize=20, color="#8f3c1d",
+                    bbox=dict(facecolor="white", edgecolor="none", alpha=0.95, pad=1.5))
+        label = "Disaggre-RocksDB" if name == "RocksDB" else name
+        ax.set_title(label, fontsize=20, fontweight="bold", pad=6)
+        ax.set(xlim=(0, DURATION), ylim=(0, upper))
+        ax.set_xticks(range(0, DURATION + 1, 600))
+        ax.set_yticks(range(0, int(upper) + 1, 2))
+        ax.grid(color="#d8e1e8", linewidth=0.6)
+        ax.set_axisbelow(True)
+        ax.tick_params(labelsize=18)
+    fig.supylabel("Throughput (MOPS)", x=0.015, y=0.533, fontsize=20)
+    fig.supxlabel("Elapsed Time (s)", x=0.525, y=0.02, fontsize=20)
+    fig.savefig(output)
+    plt.close(fig)
+    print(output, flush=True)
+
+
+def build_all(jobs):
+    for name, mode in VARIANTS.items():
+        staging = BUILD_ROOT / name
+        if (staging / "runtime/active.json").exists():
+            raise RuntimeError(f"{name} has an active run under {staging}")
+        source = HERE / ("FlexComp" if name == "FlexComp" else "baselines")
+        print(f"Building {name} (NEARDATACOMPACTION={mode}) in {staging}", flush=True)
+        try:
+            build(source, staging, mode, jobs)
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f"{name} build failed; see {staging / 'build.log'}") from exc
+
+
+def run_all(output, systems):
+    if socket.gethostname().split(".")[0] != CONTROLLER:
+        raise RuntimeError(f"Run benchmarks from {CONTROLLER}")
+    builds = {}
+    for name in systems:
+        mode = VARIANTS[name]
+        staging = BUILD_ROOT / name
+        if (staging / "runtime/active.json").exists():
+            raise RuntimeError(f"{name} has an active run under {staging}")
+        manifest = staging / "build.json"
+        if not manifest.is_file():
+            raise RuntimeError(f"Missing {manifest}; run ./build.sh first")
+        config = json.loads(manifest.read_text())
+        if config["near_data_compaction"] != mode or config["binary_sha256"] != binary_checksums(staging):
+            raise RuntimeError(f"{name} build does not match {manifest}; run ./build.sh again")
+        builds[name] = config["binary_sha256"]
+    existing = [name for name in systems if (output / name).exists()]
+    if existing:
+        raise RuntimeError(f"Output already contains {', '.join(existing)}: {output}")
+    output.mkdir(parents=True, exist_ok=True)
+    print(f"Results: {output}", flush=True)
+    failures = []
+    for index, name in enumerate(systems):
+        if index:
+            print(f"Waiting 60 seconds before {name}", flush=True)
+            with (output / "cooldown.log").open("a") as log:
+                for phase in ("before", "after"):
+                    if phase == "after":
+                        time.sleep(60)
+                    log.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {phase} cooldown for {name}\n")
+                    log.flush()
+                    try:
+                        snapshot = remote(MEMORY_NODE, "free", "-m", capture_output=True, text=True)
+                        log.write(snapshot.stdout)
+                    except (OSError, subprocess.SubprocessError) as exc:
+                        log.write(f"Memory snapshot failed: {exc}\n")
+        mode = VARIANTS[name]
+        destination = output / name
+        destination.mkdir()
+        staging = BUILD_ROOT / name
+        config = configuration(name)
+        shutil.copy2(staging / "build.json", destination / "build.json")
+        deploy(staging, builds[name])
+        print(f"Running {name}; controller log: {destination / 'controller.log'}", flush=True)
+        try:
+            run_variant(name, staging, destination, config)
+        except RuntimeError as exc:
+            summary = destination / "summary.json"
+            if not summary.exists() or not json.loads(summary.read_text()).get("cleanup_complete"):
+                raise
+            failures.append(name)
+            print(str(exc), file=sys.stderr, flush=True)
+        finally:
+            effective = destination / "parameters.json"
+            if effective.exists():
+                params = json.loads(effective.read_text())
+                params["near_data_compaction"] = mode
+                effective.write_text(json.dumps(params, indent=2) + "\n")
+    if failures:
+        raise RuntimeError(f"Failed systems: {', '.join(failures)}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("build", "run", "plot", "all"))
+    parser.add_argument("--output", type=Path,
+                        help="new results directory for run/all, results directory for plot")
+    parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--systems", nargs="+", choices=tuple(VARIANTS),
+                        help="run only these systems, in the standard order")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    if args.systems and args.command != "run":
+        parser.error("--systems is available only with run")
+    if args.command == "plot":
+        if args.output:
+            directory = args.output.resolve()
+            plot(directory, directory / "throughput-total-2x2.pdf")
+        else:
+            plot(HERE / "reference", HERE / "throughput-total-2x2.pdf")
+        return
+    output = (args.output or HERE / "results" / time.strftime("%Y%m%d-%H%M%S")).resolve()
+    if args.command == "all":
+        import matplotlib  # Check plotting dependencies before a long run.
+    BUILD_ROOT.mkdir(exist_ok=True)
+    with (BUILD_ROOT / "ae.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError("An AE build or run is already in progress") from exc
+        if args.command in ("build", "all"):
+            build_all(args.jobs)
+        if args.command in ("run", "all"):
+            run_all(output, [name for name in VARIANTS if not args.systems or name in args.systems])
+        if args.command == "all":
+            plot(output, output / "throughput-total-2x2.pdf")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        sys.exit(f"AE failed: {exc}")
+    except KeyboardInterrupt:
+        sys.exit(130)
