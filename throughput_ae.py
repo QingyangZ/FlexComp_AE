@@ -67,6 +67,8 @@ def environment(config):
             env[variable] = (" ".join(map(str, value)) if isinstance(value, list)
                              else str(int(value)) if isinstance(value, bool)
                              else str(value))
+    for workload, operations in config.get("transactions_by_workload", {}).items():
+        env[workload.upper().replace("-", "_") + "_OPS"] = str(operations)
     return env
 
 
@@ -369,10 +371,15 @@ def run_all(output, systems, finite=False):
         if finite:
             config.update({"threads": [60], "workloads": list(SECOND_WORKLOADS),
                            "distributions": ["zipfian"], "preload": 100000000,
-                           "transactions": 1000000, "run_seconds": 0,
+                           "transactions": 100000000,
+                           "transactions_by_workload": {
+                               "insert-only": 100000000,
+                               "update-only": 100000000,
+                               "read-only": 100000000,
+                               "scan-only": 1000000,
+                           },
+                           "run_seconds": 0,
                            "post_run_seconds": 0, "timeout": 86400})
-            # The scan case uses one million operations. The other cases use
-            # the same transaction count, matching the requested comparison.
         shutil.copy2(staging / "build.json", destination / "build.json")
         deploy(staging, builds[name])
         print(f"Running {name}; controller log: {destination / 'controller.log'}", flush=True)

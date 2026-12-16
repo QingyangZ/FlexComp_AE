@@ -117,8 +117,9 @@ python3 throughput_ae.py all --output results/reproduction
 
 The second experiment runs `insert-only`, `update-only`, `read-only`, and
 `scan-only` for every system. Each case starts from a fresh server, loads 100
-million records with the default 400-byte values, and then runs 1 million
-operations. Every compute node uses 60 worker threads. The runner extracts the
+million records with the default 400-byte values. Insert, update, and read
+each run 100 million operations, while scan runs 1 million operations. Every
+compute node uses 60 worker threads. The runner extracts the
 four-node aggregate throughput and the mean RUN-stage latency from each client
 log, then writes two grouped bar charts.
 

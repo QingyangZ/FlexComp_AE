@@ -501,9 +501,14 @@ def settings(smoke):
     cpus = os.environ.get('SERVER_CPUS', '0')
     if not re.fullmatch('[0-9,-]+', cpus):
         raise ValueError('SERVER_CPUS must be a CPU list')
+    transactions = integer('TRAN_OPS', 10000 if smoke else 1000000)
+    transactions_by_workload = {
+        workload: integer(workload.upper().replace('-', '_') + '_OPS', transactions)
+        for workload in workloads
+    }
     return {'threads': threads, 'workloads': workloads, 'distributions': distributions,
             'preload': integer('PRELOAD_OPS', 10000 if smoke else 100000000),
-            'transactions': integer('TRAN_OPS', 10000 if smoke else 1000000),
+            'transactions': transactions, 'transactions_by_workload': transactions_by_workload,
             'run_seconds': integer('RUN_SECONDS', 0, minimum=0),
             'update_rate_per_cn': integer('UPDATE_RATE_PER_CN', 0, minimum=0),
             'gc_high_water_gib': integer('FLEXCOMP_GC_HIGH_WATER_GIB', 72 // len(COMPUTES)),
@@ -678,12 +683,13 @@ def run_case(run, case, config, thread, workload, distribution):
         if time.monotonic() >= startup_deadline:
             raise TimeoutError('Memory server startup timed out')
         time.sleep(1)
+    transaction_count = config.get('transactions_by_workload', {}).get(workload, config['transactions'])
     for compute_index, (node, compute_id) in enumerate(COMPUTES):
         interrupted()
         # FlexComp accepts an explicit value size in argv[8] (400 bytes for this comparison).
         rpc(node, 'launch', {'run': run, 'case': case, 'role': 'client',
                             'args': [thread, config['coros'], workload, distribution,
-                                     config['preload'], config['transactions'], compute_id, config['value_size']],
+                                     config['preload'], transaction_count, compute_id, config['value_size']],
                             'log_consolidation': config['log_consolidation'],
                             'run_seconds': config.get('run_seconds', 0), 'update_rate_per_cn': config['update_rate_per_cn'],
                             'post_run_seconds': config.get('post_run_seconds', 0),
@@ -692,7 +698,7 @@ def run_case(run, case, config, thread, workload, distribution):
                             'gc_working_budget_gib': config['gc_working_budget_gib'],
                             'verify_gc_reads': config['verify_gc_reads'],
                             'expected_scans': expected_scan_count(
-                                workload, config['transactions'], compute_index)})
+                                workload, transaction_count, compute_index)})
     return wait_for_clients(run, case, deadline)
 
 
