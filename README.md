@@ -121,7 +121,9 @@ million records with the default 400-byte values. Insert, update, and read
 each run 100 million operations, while scan runs 1 million operations. Every
 compute node uses 60 worker threads. The runner extracts the
 four-node aggregate throughput and the mean RUN-stage latency from each client
-log, then writes two grouped bar charts.
+log, then writes two grouped bar charts. FlexComp reports these measurements
+before its cross-node post-run synchronization. The controller stops the case
+after all four clients have reported their results.
 
 Build the binaries first if this is a fresh checkout, then run on the
 configured controller:

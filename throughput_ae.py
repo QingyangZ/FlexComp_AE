@@ -380,6 +380,8 @@ def run_all(output, systems, finite=False):
                            },
                            "run_seconds": 0,
                            "post_run_seconds": 0, "timeout": 86400})
+            if name == "FlexComp":
+                config["stop_after_run_stats"] = True
         shutil.copy2(staging / "build.json", destination / "build.json")
         deploy(staging, builds[name])
         print(f"Running {name}; controller log: {destination / 'controller.log'}", flush=True)

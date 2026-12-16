@@ -305,6 +305,10 @@ def worker(payload):
                         environment['FLEXCOMP_VERIFY_GC_READS'] = '1'
                     else:
                         environment.pop('FLEXCOMP_VERIFY_GC_READS', None)
+                    if payload.get('stop_after_run_stats'):
+                        environment['FLEXCOMP_STOP_AFTER_RUN_STATS'] = '1'
+                    else:
+                        environment.pop('FLEXCOMP_STOP_AFTER_RUN_STATS', None)
                     if payload.get('run_seconds'):
                         environment['FLEXCOMP_RUN_SECONDS'] = str(payload['run_seconds'])
                     if payload.get('post_run_seconds'):
@@ -705,6 +709,7 @@ def run_case(run, case, config, thread, workload, distribution):
                             'gc_low_water_gib': config['gc_low_water_gib'],
                             'gc_working_budget_gib': config['gc_working_budget_gib'],
                             'verify_gc_reads': config['verify_gc_reads'],
+                            'stop_after_run_stats': config.get('stop_after_run_stats', False),
                             'expected_scans': expected_scan_count(
                                 workload, transaction_count, compute_index)})
     return wait_for_clients(run, case, deadline)

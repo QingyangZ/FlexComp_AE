@@ -1172,6 +1172,25 @@ int main(const int argc, const char *argv[])
     cout << "Run Finished. Ops: " << total_run_sum << endl;
     cout << "--- Transaction Stage Finished --- " << endl;
 
+    // The multi-system finite-operation comparison collects its RUN metrics
+    // before the cross-node post-run barrier. This lets the controller stop
+    // the case after every compute node has reported its local measurements.
+    if (std::getenv("FLEXCOMP_STOP_AFTER_RUN_STATS") != nullptr) {
+#ifdef DMTREE_LATENCY
+      run_latency_stats = collect_latency_stats(num_threads);
+#endif
+      const double run_mops = total_run_sum / run_duration / 1e6;
+      cout << "Stage [RUN ] | Time: " << run_duration << "s | MOPS: " << run_mops << endl;
+#ifdef DMTREE_LATENCY
+      cout << "Stage [RUN ] | Avg Latency: " << run_latency_stats.avg_latency_us << " us" << endl;
+#endif
+      cout << "RUN_STATS_COMPLETE" << endl;
+      g_stats_stop.store(true);
+      stats_thread.join();
+      cout << "Benchmark Finished Successfully!" << endl;
+      return 0;
+    }
+
     rdma_mg->sync_with_computes_Cside();
     g_phase.store(2);
     {
