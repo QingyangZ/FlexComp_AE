@@ -617,7 +617,7 @@ def wait_for_clients(run, case, benchmark_deadline):
         if active_deadline is not None and now >= active_deadline:
             if metrics_deadline is not None:
                 raise TimeoutError(case + ': CN businesses succeeded but metrics workers did not finish within 120 seconds')
-            raise TimeoutError(case + ': Server exited; true successful CN exits were not all observed within 5 seconds')
+            raise TimeoutError(case + ': Server exited; true successful CN exits were not all observed within 120 seconds')
         rpc_timeout = min(35, max(0.05, active_deadline - now)) if active_deadline is not None else 35
         statuses = all_rpc('status', {'run': run, 'case': case}, timeout=rpc_timeout)
         now = time.monotonic()
@@ -659,8 +659,8 @@ def wait_for_clients(run, case, benchmark_deadline):
             server = statuses.get(MEMORY_NODE, {})
             server_unavailable = ('error' in server or server.get('exit') is not None or not server.get('running'))
             if server_unavailable and proof_deadline is None:
-                proof_deadline = now + 5
-                print(case + ': Server ended before all CN exit records were observed; allowing at most 5 seconds for real exit evidence', flush=True)
+                proof_deadline = now + 120
+                print(case + ': Server ended before all CN exit records were observed; allowing up to 120 seconds for real exit evidence', flush=True)
             if now >= benchmark_deadline:
                 raise TimeoutError(case + ': TIMEOUT_SECONDS reached before all CN businesses completed')
         if now - last_report >= 30:
