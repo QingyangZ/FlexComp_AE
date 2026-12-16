@@ -550,6 +550,8 @@ def settings(smoke):
             'transactions': transactions, 'transactions_by_workload': transactions_by_workload,
             'run_seconds': integer('RUN_SECONDS', 0, minimum=0),
             'update_rate_per_cn': integer('UPDATE_RATE_PER_CN', 0, minimum=0),
+            'stop_after_run_stats': os.environ.get('FLEXCOMP_STOP_AFTER_RUN_STATS') == '1',
+            'disable_throughput_log': os.environ.get('FLEXCOMP_DISABLE_THROUGHPUT_LOG') == '1',
             'gc_high_water_gib': integer('FLEXCOMP_GC_HIGH_WATER_GIB', 72 // len(COMPUTES)),
             'gc_low_water_gib': integer('FLEXCOMP_GC_LOW_WATER_GIB', 60 // len(COMPUTES)),
             'gc_working_budget_gib': integer('FLEXCOMP_GC_WORKING_BUDGET_GIB', 64),

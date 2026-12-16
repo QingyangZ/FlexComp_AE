@@ -45,6 +45,8 @@ ENV_KEYS = {
     "gc_low_water_gib": "FLEXCOMP_GC_LOW_WATER_GIB",
     "gc_working_budget_gib": "FLEXCOMP_GC_WORKING_BUDGET_GIB",
     "verify_gc_reads": "FLEXCOMP_VERIFY_GC_READS",
+    "stop_after_run_stats": "FLEXCOMP_STOP_AFTER_RUN_STATS",
+    "disable_throughput_log": "FLEXCOMP_DISABLE_THROUGHPUT_LOG",
 }
 
 
@@ -250,6 +252,16 @@ def run_variant(name, staging, output, config, finite=False):
                     source = run_dir / file
                     if source.exists():
                         shutil.copy2(source, output / file)
+                cache = run_dir / case / "work/entry.data"
+                cache.unlink(missing_ok=True)
+                for node in NODES[:-1]:
+                    try:
+                        remote(node, "python3", "-c",
+                               "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
+                               cache)
+                    except (OSError, subprocess.SubprocessError) as exc:
+                        print(f"{name} {node} generated cache cleanup failed: {exc}",
+                              file=sys.stderr, flush=True)
 
     if process.returncode != 0 or run_dir is None:
         raise RuntimeError(f"{name} exited with code {process.returncode}; see {logfile}")
@@ -258,15 +270,6 @@ def run_variant(name, staging, output, config, finite=False):
         raise RuntimeError(f"{name} did not complete successfully; see {logfile}")
     if not finite:
         read_total(output / "throughput-all.csv")
-    # Reclaim only the reproducible key cache created by this completed run.
-    cache = run_dir / case / "work/entry.data"
-    cache.unlink(missing_ok=True)
-    for node in NODES[:-1]:
-        remote(node, "python3", "-c",
-               "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
-               cache)
-
-
 def stop_stale_clients(staging):
     script = staging / "scripts/flexcomp_cluster.py"
     payload = base64.urlsafe_b64encode(json.dumps({}).encode()).decode()

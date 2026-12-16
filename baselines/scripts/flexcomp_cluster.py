@@ -528,6 +528,8 @@ def settings(smoke):
             'preload': integer('PRELOAD_OPS', 10000 if smoke else 100000000),
             'transactions': transactions, 'transactions_by_workload': transactions_by_workload,
             'run_seconds': integer('RUN_SECONDS', 0, minimum=0),
+            'stop_after_run_stats': os.environ.get('FLEXCOMP_STOP_AFTER_RUN_STATS') == '1',
+            'disable_throughput_log': os.environ.get('FLEXCOMP_DISABLE_THROUGHPUT_LOG') == '1',
             'post_run_seconds': integer('POST_RUN_SECONDS', 0, minimum=0),
             'update_rate_per_cn': 0,
             'value_size': 400, 'scan_schema_version': 3,
