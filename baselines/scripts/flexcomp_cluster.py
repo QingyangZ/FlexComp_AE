@@ -54,6 +54,24 @@ def read_json(path):
         return None
 
 
+def read_run_metrics(job):
+    """Extract the benchmark's final finite-run throughput and latency."""
+    metrics = {}
+    try:
+        text = (job / 'program.log').read_text(errors='replace')
+    except OSError:
+        return metrics
+    patterns = {
+        'run_mops': r'Stage \[RUN \] \| Time: [^|]+\| MOPS: ([0-9.eE+-]+)',
+        'run_avg_latency_us': r'Stage \[RUN \] \| Avg Latency: ([0-9.eE+-]+) us',
+    }
+    for key, pattern in patterns.items():
+        match = re.findall(pattern, text)
+        if match:
+            metrics[key] = float(match[-1])
+    return metrics
+
+
 def load_job_stats(job):
     path = job / 'scan-rdma-stats.json'
     try:
@@ -339,6 +357,7 @@ def worker(payload):
             'stopped': stopping[0], 'error': result.get('error'),
             'business_finished_at': time.strftime('%Y-%m-%dT%H:%M:%S%z')})
         result['finished_at'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
+        result.update(read_run_metrics(job))
         # Metrics failure is separate from the benchmark's exit code.
         write_json(job / 'flexcomp-stats.json', {
             'status': 'disabled', 'totals': None,

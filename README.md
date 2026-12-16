@@ -113,6 +113,28 @@ One command for build, run, and plot:
 python3 throughput_ae.py all --output results/reproduction
 ```
 
+## Run the 60-thread operation comparison
+
+The second experiment runs `insert-only`, `update-only`, `read-only`, and
+`scan-only` for every system. Each case starts from a fresh server, loads 100
+million records with the default 400-byte values, and then runs 1 million
+operations. Every compute node uses 60 worker threads. The runner extracts the
+four-node aggregate throughput and the mean RUN-stage latency from each client
+log, then writes two grouped bar charts.
+
+Build the binaries first if this is a fresh checkout, then run on the
+configured controller:
+
+```bash
+./build.sh --jobs 8
+python3 throughput_ae.py second --output results/operation-comparison
+```
+
+The output directory contains `summary.json` for each system,
+`throughput-latency.json`, and `throughput-latency-2x2.pdf`. The workload and
+thread settings for this experiment are selected by the `second` command and
+do not modify the first experiment's configuration files.
+
 ## Directory layout
 
 | Path | Contents |

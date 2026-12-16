@@ -31,6 +31,7 @@ MEMORY_NODE = "skv-node2"
 CONNECTION = "10.0.0.66 10.0.0.64 10.0.0.63 10.0.0.67\n10.0.0.62\n"
 CASE = "01-zipfian-update-only-t4"
 DURATION = 1800
+SECOND_WORKLOADS = ("insert-only", "update-only", "read-only", "scan-only")
 SSH = ("ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
        "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no")
 ENV_KEYS = {
@@ -194,12 +195,13 @@ def save_samples(output, samples):
             writer.writerows(dict(row, node=node) for row in rows)
 
 
-def run_variant(name, staging, output, config):
+def run_variant(name, staging, output, config, finite=False):
     launcher = [sys.executable, str(staging / "scripts/flexcomp_cluster.py")]
     logfile = output / "controller.log"
     samples = {node: [] for node in NODES}
     last_second = 0
     run_dir = None
+    case = "01-{}-{}-t{}".format(config["distributions"][0], config["workloads"][0], config["threads"][0]) if finite else CASE
     with logfile.open("w") as log, ThreadPoolExecutor(max_workers=4) as pool:
         process = subprocess.Popen([*launcher, "run"], cwd=staging, env=environment(config),
                                    stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -211,7 +213,7 @@ def run_variant(name, staging, output, config):
                     if match:
                         run_dir = staging / "runtime" / match[1]
                 if run_dir:
-                    source = run_dir / CASE / "work/throughput.csv"
+                    source = run_dir / case / "work/throughput.csv"
                     pending = {node: pool.submit(read_csv, node, source) for node in NODES}
                     for node, future in pending.items():
                         try:
@@ -243,9 +245,10 @@ def run_variant(name, staging, output, config):
     summary = json.loads((output / "summary.json").read_text())
     if not summary["success"] or not summary["cleanup_complete"]:
         raise RuntimeError(f"{name} did not complete successfully; see {logfile}")
-    read_total(output / "throughput-all.csv")
+    if not finite:
+        read_total(output / "throughput-all.csv")
     # Reclaim only the reproducible key cache created by this completed run.
-    cache = run_dir / CASE / "work/entry.data"
+    cache = run_dir / case / "work/entry.data"
     cache.unlink(missing_ok=True)
     for node in NODES[:-1]:
         remote(node, "python3", "-c",
@@ -322,7 +325,7 @@ def build_all(jobs):
             raise RuntimeError(f"{name} build failed; see {staging / 'build.log'}") from exc
 
 
-def run_all(output, systems):
+def run_all(output, systems, finite=False):
     if socket.gethostname().split(".")[0] != CONTROLLER:
         raise RuntimeError(f"Run benchmarks from {CONTROLLER}")
     builds = {}
@@ -363,11 +366,18 @@ def run_all(output, systems):
         destination.mkdir()
         staging = BUILD_ROOT / name
         config = configuration(name)
+        if finite:
+            config.update({"threads": [60], "workloads": list(SECOND_WORKLOADS),
+                           "distributions": ["zipfian"], "preload": 100000000,
+                           "transactions": 1000000, "run_seconds": 0,
+                           "post_run_seconds": 0, "timeout": 86400})
+            # The scan case uses one million operations. The other cases use
+            # the same transaction count, matching the requested comparison.
         shutil.copy2(staging / "build.json", destination / "build.json")
         deploy(staging, builds[name])
         print(f"Running {name}; controller log: {destination / 'controller.log'}", flush=True)
         try:
-            run_variant(name, staging, destination, config)
+            run_variant(name, staging, destination, config, finite=finite)
         except RuntimeError as exc:
             summary = destination / "summary.json"
             if not summary.exists() or not json.loads(summary.read_text()).get("cleanup_complete"):
@@ -384,9 +394,69 @@ def run_all(output, systems):
         raise RuntimeError(f"Failed systems: {', '.join(failures)}")
 
 
+def finite_stats(data_dir):
+    stats = {workload: {} for workload in SECOND_WORKLOADS}
+    for name in VARIANTS:
+        summary = json.loads((data_dir / name / "summary.json").read_text())
+        for case in summary["cases"]:
+            case_parts = case["case"].split("-")
+            workload = "-".join(case_parts[2:-1])
+            clients = case["clients"].values()
+            values = [client for client in clients if client.get("run_mops") is not None]
+            if len(values) != len(NODES):
+                raise ValueError(f"{name} {workload}: summary lacks finite-run metrics")
+            stats[workload][name] = {
+                "throughput_mops": sum(client["run_mops"] for client in values),
+                "latency_us": sum(client["run_avg_latency_us"] for client in values) / len(values),
+            }
+    return stats
+
+
+def plot_finite(data_dir, output):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    stats = finite_stats(data_dir)
+    labels = ["Disaggre-RocksDB" if name == "RocksDB" else name for name in VARIANTS]
+    workloads = list(SECOND_WORKLOADS)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
+                         "pdf.fonttype": 42})
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
+    colors = ["#17648a", "#17648a", "#17648a", "#ae4b25"]
+    import numpy as np
+    positions = np.arange(len(workloads))
+    width = 0.8 / len(VARIANTS)
+    for ax, key, ylabel in zip(axes, ("throughput_mops", "latency_us"),
+                                  ("Throughput (MOPS)", "Average latency (us)")):
+        bars_by_system = []
+        for index, name in enumerate(VARIANTS):
+            values = [stats[workload][name][key] for workload in workloads]
+            bars_by_system.append(ax.bar(positions + (index - 1.5) * width, values,
+                                         width=width, color=colors[index], label=labels[index]))
+        ax.set_ylabel(ylabel, fontsize=16)
+        ax.set_xticks(positions, [workload[:-5] if workload.endswith("-only") else workload
+                                   for workload in workloads])
+        ax.tick_params(axis="x", labelsize=12)
+        ax.tick_params(axis="y", labelsize=12)
+        ax.grid(axis="y", color="#d8e1e8", linewidth=0.6)
+        ax.set_axisbelow(True)
+        for bars in bars_by_system:
+            for bar in bars:
+                ax.annotate(f"{bar.get_height():.2f}",
+                            (bar.get_x() + bar.get_width() / 2, bar.get_height()),
+                            xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
+    axes[0].legend(fontsize=9, ncol=2, loc="upper left")
+    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.16, top=0.94, wspace=0.28)
+    fig.savefig(output)
+    (data_dir / "throughput-latency.json").write_text(json.dumps(stats, indent=2) + "\n")
+    plt.close(fig)
+    print(output, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "run", "plot", "all"))
+    parser.add_argument("command", choices=("build", "run", "plot", "second" , "all"))
     parser.add_argument("--output", type=Path,
                         help="new results directory for run/all, results directory for plot")
     parser.add_argument("--jobs", type=int, default=8)
@@ -403,6 +473,13 @@ def main():
             plot(directory, directory / "throughput-total-2x2.pdf")
         else:
             plot(HERE / "reference", HERE / "throughput-total-2x2.pdf")
+        return
+    if args.command == "second":
+        if args.systems:
+            parser.error("--systems is not available with second")
+        output = (args.output or HERE / "results" / (time.strftime("%Y%m%d-%H%M%S") + "-60t" )).resolve()
+        run_all(output, list(VARIANTS), finite=True)
+        plot_finite(output, output / "throughput-latency-2x2.pdf")
         return
     output = (args.output or HERE / "results" / time.strftime("%Y%m%d-%H%M%S")).resolve()
     if args.command == "all":
