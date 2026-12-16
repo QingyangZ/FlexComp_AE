@@ -1056,6 +1056,8 @@ int main(const int argc, const char *argv[])
         cout << "Stage [RUN ] | Avg Latency: " << run_latency_stats.avg_latency_us << " us" << endl;
 #endif
         cout << "RUN_STATS_COMPLETE" << endl;
+        g_stats_stop.store(true);
+        stats_thread.join();
         cout << "Benchmark Finished Successfully!" << endl;
         return 0;
     }
