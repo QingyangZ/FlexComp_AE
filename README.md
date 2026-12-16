@@ -123,7 +123,10 @@ compute node uses 60 worker threads. The runner extracts the
 four-node aggregate throughput and the mean RUN-stage latency from each client
 log, then writes two grouped bar charts. FlexComp reports these measurements
 before its cross-node post-run synchronization. The controller stops the case
-after all four clients have reported their results.
+after all four clients have reported their results. The runner stores this
+experiment under its own output directory, runs one system/workload case at a
+time, skips one-second throughput logging, terminates leftover AE `ycsbc`
+processes before each case, and waits 60 seconds after each case.
 
 Build the binaries first if this is a fresh checkout, then run on the
 configured controller:
@@ -133,10 +136,11 @@ configured controller:
 python3 throughput_ae.py second --output results/operation-comparison
 ```
 
-The output directory contains `summary.json` for each system,
-`throughput-latency.json`, and `throughput-latency-2x2.pdf`. The workload and
-thread settings for this experiment are selected by the `second` command and
-do not modify the first experiment's configuration files.
+The output directory contains a `summary.json` and controller log for each
+system/workload pair, plus `throughput-latency.json` and
+`throughput-latency-2x2.pdf`. The workload and thread settings for this
+experiment are selected by the `second` command and do not modify the first
+experiment's configuration files.
 
 ## Directory layout
 

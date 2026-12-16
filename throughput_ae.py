@@ -2,6 +2,7 @@
 """Run the four archived throughput configurations and regenerate the figure."""
 
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import fcntl
@@ -69,6 +70,8 @@ def environment(config):
                              else str(value))
     for workload, operations in config.get("transactions_by_workload", {}).items():
         env[workload.upper().replace("-", "_") + "_OPS"] = str(operations)
+    if config.get("disable_throughput_log"):
+        env["FLEXCOMP_DISABLE_THROUGHPUT_LOG"] = "1"
     return env
 
 
@@ -208,29 +211,35 @@ def run_variant(name, staging, output, config, finite=False):
         process = subprocess.Popen([*launcher, "run"], cwd=staging, env=environment(config),
                                    stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            while True:
-                finished = process.poll() is not None
-                if run_dir is None:
-                    match = re.search(r"^Run: ([\w-]+)$", logfile.read_text(), re.MULTILINE)
-                    if match:
-                        run_dir = staging / "runtime" / match[1]
-                if run_dir:
-                    source = run_dir / case / "work/throughput.csv"
-                    pending = {node: pool.submit(read_csv, node, source) for node in NODES}
-                    for node, future in pending.items():
-                        try:
-                            samples[node] = rows_from_text(future.result())
-                        except (OSError, subprocess.SubprocessError) as exc:
-                            if finished and process.returncode == 0:
-                                raise
-                            print(f"{name} {node} throughput fetch: {exc}", file=sys.stderr)
-                    last_second = report(name, samples, last_second)
-                if finished:
-                    break
-                try:
-                    process.wait(timeout=15)
-                except subprocess.TimeoutExpired:
-                    pass
+            if finite:
+                process.wait()
+                match = re.search(r"^Run: ([\w-]+)$", logfile.read_text(), re.MULTILINE)
+                if match:
+                    run_dir = staging / "runtime" / match[1]
+            else:
+                while True:
+                    finished = process.poll() is not None
+                    if run_dir is None:
+                        match = re.search(r"^Run: ([\w-]+)$", logfile.read_text(), re.MULTILINE)
+                        if match:
+                            run_dir = staging / "runtime" / match[1]
+                    if run_dir:
+                        source = run_dir / case / "work/throughput.csv"
+                        pending = {node: pool.submit(read_csv, node, source) for node in NODES}
+                        for node, future in pending.items():
+                            try:
+                                samples[node] = rows_from_text(future.result())
+                            except (OSError, subprocess.SubprocessError) as exc:
+                                if finished and process.returncode == 0:
+                                    raise
+                                print(f"{name} {node} throughput fetch: {exc}", file=sys.stderr)
+                        last_second = report(name, samples, last_second)
+                    if finished:
+                        break
+                    try:
+                        process.wait(timeout=15)
+                    except subprocess.TimeoutExpired:
+                        pass
         finally:
             if process.poll() is None:
                 process.terminate()
@@ -256,6 +265,83 @@ def run_variant(name, staging, output, config, finite=False):
         remote(node, "python3", "-c",
                "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
                cache)
+
+
+def stop_stale_clients(staging):
+    script = staging / "scripts/flexcomp_cluster.py"
+    payload = base64.urlsafe_b64encode(json.dumps({}).encode()).decode()
+    launcher = [sys.executable, str(script), "_node", "kill-stale-clients", payload]
+    def stop_on_node(node):
+        command = launcher if node == CONTROLLER else [*SSH, node, shlex.join(launcher)]
+        return subprocess.run(command, check=True, timeout=35,
+                              capture_output=True, text=True)
+
+    with ThreadPoolExecutor(max_workers=len(NODES)) as pool:
+        results = list(pool.map(stop_on_node, NODES))
+    for result in results:
+        if result.stdout.strip():
+            print(result.stdout.strip(), flush=True)
+
+
+def run_second(output, systems):
+    if socket.gethostname().split(".")[0] != CONTROLLER:
+        raise RuntimeError(f"Run benchmarks from {CONTROLLER}")
+    if output.exists() and any(output.iterdir()):
+        raise RuntimeError(f"Output directory is not empty: {output}")
+    output.mkdir(parents=True, exist_ok=True)
+    builds = {}
+    for name in systems:
+        staging = BUILD_ROOT / name
+        manifest = staging / "build.json"
+        if not manifest.is_file():
+            raise RuntimeError(f"Missing {manifest}; run ./build.sh first")
+        build_info = json.loads(manifest.read_text())
+        if (build_info["near_data_compaction"] != VARIANTS[name]
+                or build_info["binary_sha256"] != binary_checksums(staging)):
+            raise RuntimeError(f"{name} build does not match {manifest}; run ./build.sh again")
+        if (staging / "runtime/active.json").exists():
+            raise RuntimeError(f"{name} has an active run under {staging}")
+        builds[name] = build_info["binary_sha256"]
+
+    case_index = 0
+    for workload in SECOND_WORKLOADS:
+        for name in systems:
+            if case_index:
+                print(f"Waiting 60 seconds before {name} {workload}", flush=True)
+                time.sleep(60)
+            case_index += 1
+            staging = BUILD_ROOT / name
+            destination = output / name / workload
+            destination.mkdir(parents=True)
+            deploy(staging, builds[name])
+            stop_stale_clients(staging)
+            config = configuration(name)
+            config.update({"threads": [60], "workloads": [workload],
+                           "distributions": ["zipfian"], "preload": 100000000,
+                           "transactions": 100000000,
+                           "transactions_by_workload": {
+                               "insert-only": 100000000,
+                               "update-only": 100000000,
+                               "read-only": 100000000,
+                               "scan-only": 1000000,
+                           },
+                           "run_seconds": 0, "post_run_seconds": 0,
+                           "timeout": 86400, "stop_after_run_stats": True,
+                           "disable_throughput_log": True})
+            shutil.copy2(staging / "build.json", destination / "build.json")
+            print(f"Running {name} {workload}; controller log: {destination / 'controller.log'}", flush=True)
+            run_variant(name, staging, destination, config, finite=True)
+            params_file = destination / "parameters.json"
+            params = json.loads(params_file.read_text())
+            params["near_data_compaction"] = VARIANTS[name]
+            params_file.write_text(json.dumps(params, indent=2) + "\n")
+            run_summary = json.loads((destination / "summary.json").read_text())
+            client_rows = next(iter(run_summary["cases"]))["clients"].values()
+            if len([row for row in client_rows if row.get("run_mops") is not None]) != len(NODES):
+                raise RuntimeError(f"Missing final throughput/latency results for {name} {workload}")
+            print(f"Completed {name} {workload}", flush=True)
+
+    plot_finite(output, output / "throughput-latency-2x2.pdf")
 
 
 def read_total(csv_file):
@@ -406,14 +492,13 @@ def run_all(output, systems, finite=False):
 def finite_stats(data_dir):
     stats = {workload: {} for workload in SECOND_WORKLOADS}
     for name in VARIANTS:
-        summary = json.loads((data_dir / name / "summary.json").read_text())
-        for case in summary["cases"]:
-            case_parts = case["case"].split("-")
-            workload = "-".join(case_parts[2:-1])
+        for workload in SECOND_WORKLOADS:
+            summary = json.loads((data_dir / name / workload / "summary.json").read_text())
+            case = summary["cases"][0]
             clients = case["clients"].values()
             values = [client for client in clients if client.get("run_mops") is not None]
             if len(values) != len(NODES):
-                raise ValueError(f"{name} {workload}: summary lacks finite-run metrics")
+                raise ValueError(f"{name} {workload}: summary lacks final metrics")
             stats[workload][name] = {
                 "throughput_mops": sum(client["run_mops"] for client in values),
                 "latency_us": sum(client["run_avg_latency_us"] for client in values) / len(values),
@@ -432,7 +517,7 @@ def plot_finite(data_dir, output):
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
                          "pdf.fonttype": 42})
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
-    colors = ["#17648a", "#17648a", "#17648a", "#ae4b25"]
+    colors = ["#17648a", "#d28b26", "#668c3c", "#ae4b25"]
     import numpy as np
     positions = np.arange(len(workloads))
     width = 0.8 / len(VARIANTS)
@@ -465,7 +550,7 @@ def plot_finite(data_dir, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "run", "plot", "second" , "all"))
+    parser.add_argument("command", choices=("build", "run", "plot", "second", "all"))
     parser.add_argument("--output", type=Path,
                         help="new results directory for run/all, results directory for plot")
     parser.add_argument("--jobs", type=int, default=8)
@@ -487,8 +572,13 @@ def main():
         if args.systems:
             parser.error("--systems is not available with second")
         output = (args.output or HERE / "results" / (time.strftime("%Y%m%d-%H%M%S") + "-60t" )).resolve()
-        run_all(output, list(VARIANTS), finite=True)
-        plot_finite(output, output / "throughput-latency-2x2.pdf")
+        BUILD_ROOT.mkdir(exist_ok=True)
+        with (BUILD_ROOT / "ae.lock").open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError as exc:
+                raise RuntimeError("An AE build or run is already in progress") from exc
+            run_second(output, list(VARIANTS))
         return
     output = (args.output or HERE / "results" / time.strftime("%Y%m%d-%H%M%S")).resolve()
     if args.command == "all":

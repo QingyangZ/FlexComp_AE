@@ -1132,7 +1132,8 @@ int main(const int argc, const char *argv[])
     }
 
     actual_ops.clear();
-    FILE* throughput_csv = std::fopen("throughput.csv", "w");
+    FILE* throughput_csv = std::getenv("FLEXCOMP_DISABLE_THROUGHPUT_LOG") == nullptr ?
+        std::fopen("throughput.csv", "w") : nullptr;
     if (throughput_csv == nullptr) std::perror("throughput.csv");
     std::promise<void> throughput_stop;
     std::thread throughput_thread;

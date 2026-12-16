@@ -113,7 +113,11 @@ def matches(record, kind='business'):
     if not actual or any(actual[k] != record[k] for k in ('pid', 'starttime', 'exe')):
         return False
     if kind == 'business':
-        return actual['exe'] in [str(BUILD / 'Server'), str(BUILD / 'ycsbc')]
+        binaries = set()
+        for system_root in BUILD.parent.parent.iterdir():
+            binaries.update((str(system_root / 'build' / 'Server'),
+                             str(system_root / 'build' / 'ycsbc')))
+        return actual['exe'] in binaries
     return str(SCRIPT) in actual['cmdline'] and actual['cmdline'] == record['cmdline']
 
 
@@ -297,6 +301,10 @@ def worker(payload):
                 environment.pop('FLEXCOMP_SCAN_STATS_DIR', None)
                 environment['FLEXCOMP_LOG_CONSOLIDATION'] = '1' if payload.get('log_consolidation') else '0'
                 if role == 'client':
+                    if payload.get('disable_throughput_log'):
+                        environment['FLEXCOMP_DISABLE_THROUGHPUT_LOG'] = '1'
+                    else:
+                        environment.pop('FLEXCOMP_DISABLE_THROUGHPUT_LOG', None)
                     environment['FLEXCOMP_UPDATE_RATE_PER_CN'] = str(payload.get('update_rate_per_cn', 0))
                     environment['FLEXCOMP_GC_HIGH_WATER_GIB'] = str(payload['gc_high_water_gib'])
                     environment['FLEXCOMP_GC_LOW_WATER_GIB'] = str(payload['gc_low_water_gib'])
@@ -415,6 +423,25 @@ def node_action(action, payload):
     require_project_paths()
     if action == 'check':
         return inspect_node(payload['node'])
+    if action == 'kill-stale-clients':
+        binary_paths = {str(system_root / 'build' / 'ycsbc')
+                        for system_root in BUILD.parent.parent.iterdir()}
+        runtime_roots = [system_root / 'runtime'
+                         for system_root in BUILD.parent.parent.iterdir()]
+        killed = []
+        for proc in Path('/proc').glob('[0-9]*'):
+            record = identity(proc.name)
+            if not record or record['exe'] not in binary_paths:
+                continue
+            try:
+                cwd = Path(os.readlink(str(proc / 'cwd')))
+            except OSError:
+                continue
+            if not any(cwd == root or root in cwd.parents for root in runtime_roots):
+                continue
+            terminate(record)
+            killed.append(record['pid'])
+        return {'killed_pids': killed}
     if action == 'reclaim-cache':
         job = safe_job(payload['run'], payload['case'])
         result = read_json(job / 'exit.json')
@@ -710,6 +737,7 @@ def run_case(run, case, config, thread, workload, distribution):
                             'gc_working_budget_gib': config['gc_working_budget_gib'],
                             'verify_gc_reads': config['verify_gc_reads'],
                             'stop_after_run_stats': config.get('stop_after_run_stats', False),
+                            'disable_throughput_log': config.get('disable_throughput_log', False),
                             'expected_scans': expected_scan_count(
                                 workload, transaction_count, compute_index)})
     return wait_for_clients(run, case, deadline)

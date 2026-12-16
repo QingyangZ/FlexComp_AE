@@ -1005,7 +1005,8 @@ int main(const int argc, const char *argv[])
     cout.flush();
 
     actual_ops.clear();
-    FILE* throughput_csv = std::fopen("throughput.csv", "w");
+    FILE* throughput_csv = std::getenv("FLEXCOMP_DISABLE_THROUGHPUT_LOG") == nullptr ?
+        std::fopen("throughput.csv", "w") : nullptr;
     if (throughput_csv == nullptr) std::perror("throughput.csv");
     std::promise<void> throughput_stop;
     std::thread throughput_thread;
@@ -1044,6 +1045,20 @@ int main(const int argc, const char *argv[])
     TimberSaw::ScanRdmaStats::PrintSummary();
     cout << "Run Finished. Ops: " << total_run_sum << endl;
     cout << "--- Transaction Stage Finished --- " << endl;
+
+    if (std::getenv("FLEXCOMP_STOP_AFTER_RUN_STATS") != nullptr) {
+#ifdef DMTREE_LATENCY
+        run_latency_stats = collect_latency_stats(num_threads);
+#endif
+        const double run_mops = total_run_sum / run_duration / 1e6;
+        cout << "Stage [RUN ] | Time: " << run_duration << "s | MOPS: " << run_mops << endl;
+#ifdef DMTREE_LATENCY
+        cout << "Stage [RUN ] | Avg Latency: " << run_latency_stats.avg_latency_us << " us" << endl;
+#endif
+        cout << "RUN_STATS_COMPLETE" << endl;
+        cout << "Benchmark Finished Successfully!" << endl;
+        return 0;
+    }
     
     rdma_mg->sync_with_computes_Cside();
     RecordUpdateSnapshot("run_end_snapshot","run_end");
