@@ -47,6 +47,7 @@ ENV_KEYS = {
     "verify_gc_reads": "FLEXCOMP_VERIFY_GC_READS",
     "stop_after_run_stats": "FLEXCOMP_STOP_AFTER_RUN_STATS",
     "disable_throughput_log": "FLEXCOMP_DISABLE_THROUGHPUT_LOG",
+    "release_after_run_stats": "FLEXCOMP_RELEASE_AFTER_RUN_STATS",
 }
 
 
@@ -246,22 +247,31 @@ def run_variant(name, staging, output, config, finite=False):
             if process.poll() is None:
                 process.terminate()
                 process.wait()
-            save_samples(output, samples)
+            if not finite:
+                save_samples(output, samples)
+            if run_dir is None:
+                match = re.search(r"^Run: ([\w-]+)$", logfile.read_text(), re.MULTILINE)
+                if match:
+                    run_dir = staging / "runtime" / match[1]
             if run_dir:
                 for file in ("parameters.json", "summary.json"):
                     source = run_dir / file
                     if source.exists():
                         shutil.copy2(source, output / file)
-                cache = run_dir / case / "work/entry.data"
-                cache.unlink(missing_ok=True)
-                for node in NODES[:-1]:
-                    try:
-                        remote(node, "python3", "-c",
-                               "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
-                               cache)
-                    except (OSError, subprocess.SubprocessError) as exc:
-                        print(f"{name} {node} generated cache cleanup failed: {exc}",
-                              file=sys.stderr, flush=True)
+                saved_summary = output / "summary.json"
+                cleanup_complete = (saved_summary.exists()
+                                    and json.loads(saved_summary.read_text()).get("cleanup_complete"))
+                if cleanup_complete:
+                    cache = run_dir / case / "work/entry.data"
+                    cache.unlink(missing_ok=True)
+                    for node in NODES[:-1]:
+                        try:
+                            remote(node, "python3", "-c",
+                                   "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
+                                   cache)
+                        except (OSError, subprocess.SubprocessError) as exc:
+                            print(f"{name} {node} generated cache cleanup failed: {exc}",
+                                  file=sys.stderr, flush=True)
 
     if process.returncode != 0 or run_dir is None:
         raise RuntimeError(f"{name} exited with code {process.returncode}; see {logfile}")
@@ -270,6 +280,8 @@ def run_variant(name, staging, output, config, finite=False):
         raise RuntimeError(f"{name} did not complete successfully; see {logfile}")
     if not finite:
         read_total(output / "throughput-all.csv")
+
+
 def stop_stale_clients(staging):
     script = staging / "scripts/flexcomp_cluster.py"
     payload = base64.urlsafe_b64encode(json.dumps({}).encode()).decode()
@@ -330,6 +342,7 @@ def run_second(output, systems):
                            },
                            "run_seconds": 0, "post_run_seconds": 0,
                            "timeout": 86400, "stop_after_run_stats": True,
+                           "release_after_run_stats": True,
                            "disable_throughput_log": True})
             shutil.copy2(staging / "build.json", destination / "build.json")
             print(f"Running {name} {workload}; controller log: {destination / 'controller.log'}", flush=True)

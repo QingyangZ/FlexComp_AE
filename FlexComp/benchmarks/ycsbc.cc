@@ -1134,7 +1134,8 @@ int main(const int argc, const char *argv[])
     actual_ops.clear();
     FILE* throughput_csv = std::getenv("FLEXCOMP_DISABLE_THROUGHPUT_LOG") == nullptr ?
         std::fopen("throughput.csv", "w") : nullptr;
-    if (throughput_csv == nullptr) std::perror("throughput.csv");
+    if (throughput_csv == nullptr && std::getenv("FLEXCOMP_DISABLE_THROUGHPUT_LOG") == nullptr)
+        std::perror("throughput.csv");
     std::promise<void> throughput_stop;
     std::thread throughput_thread;
     utils::Timer<double> run_timer;
@@ -1186,10 +1187,17 @@ int main(const int argc, const char *argv[])
       cout << "Stage [RUN ] | Avg Latency: " << run_latency_stats.avg_latency_us << " us" << endl;
 #endif
       cout << "RUN_STATS_COMPLETE" << endl;
-      g_stats_stop.store(true);
-      stats_thread.join();
+      const char* release_file = std::getenv("FLEXCOMP_RUN_STATS_RELEASE_FILE");
+      if (release_file != nullptr) {
+        for (;;) {
+          std::ifstream release(release_file);
+          if (release.good()) break;
+          std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        }
+      }
       cout << "Benchmark Finished Successfully!" << endl;
-      return 0;
+      std::fflush(nullptr);
+      std::_Exit(0);
     }
 
     rdma_mg->sync_with_computes_Cside();

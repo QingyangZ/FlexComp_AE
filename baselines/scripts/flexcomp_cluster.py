@@ -11,6 +11,7 @@ import concurrent.futures
 from contextlib import contextmanager
 import fcntl
 import itertools
+import math
 import json
 import os
 from pathlib import Path
@@ -56,7 +57,7 @@ def read_json(path):
 
 def read_run_metrics(job):
     """Extract the benchmark's final finite-run throughput and latency."""
-    metrics = {}
+    metrics = {'run_stats_complete': False}
     try:
         text = (job / 'program.log').read_text(errors='replace')
     except OSError:
@@ -69,6 +70,11 @@ def read_run_metrics(job):
         match = re.findall(pattern, text)
         if match:
             metrics[key] = float(match[-1])
+    metrics['run_stats_complete'] = (
+        'RUN_STATS_COMPLETE' in text
+        and 'run_mops' in metrics and 'run_avg_latency_us' in metrics
+        and all(math.isfinite(metrics[key]) and metrics[key] >= 0
+                for key in ('run_mops', 'run_avg_latency_us')))
     return metrics
 
 
@@ -306,6 +312,10 @@ def worker(payload):
                         environment['FLEXCOMP_STOP_AFTER_RUN_STATS'] = '1'
                     else:
                         environment.pop('FLEXCOMP_STOP_AFTER_RUN_STATS', None)
+                    if payload.get('release_after_run_stats'):
+                        environment['FLEXCOMP_RUN_STATS_RELEASE_FILE'] = str(job / 'RUN_STATS_RELEASE')
+                    else:
+                        environment.pop('FLEXCOMP_RUN_STATS_RELEASE_FILE', None)
                     environment['DLSM_RUN_SECONDS'] = str(payload.get('run_seconds', 0))
                     environment['DLSM_POST_RUN_SECONDS'] = str(payload.get('post_run_seconds', 0))
                     scan_directory = job / 'scan-rdma'
@@ -429,6 +439,12 @@ def node_action(action, payload):
         cache = job / 'work' / 'entry.data'
         cache.unlink(missing_ok=True)
         return {'reclaimed': not cache.exists()}
+    if action == 'release-run-stats':
+        job = safe_job(payload['run'], payload['case'])
+        if not read_run_metrics(job)['run_stats_complete']:
+            raise RuntimeError('Cannot release a client before RUN statistics are complete')
+        (job / 'RUN_STATS_RELEASE').touch()
+        return {'released': True}
     if action == 'launch':
         with node_lock():
             job = safe_job(payload['run'], payload['case'])
@@ -469,8 +485,10 @@ def node_action(action, payload):
         # mistaken for a vanished worker while its final file is already ready.
         business_exit = read_json(job / 'business-exit.json')
         final_exit = read_json(job / 'exit.json')
+        run_metrics = read_run_metrics(job)
+        run_stats = run_metrics if run_metrics['run_stats_complete'] else None
         return {'exit': final_exit, 'business_exit': business_exit, 'running': running,
-                'worker_running': worker_running,
+                'worker_running': worker_running, 'run_stats': run_stats,
                 'process': process, 'listening': listening() if payload['node'] == MEMORY_NODE else None}
     if action == 'stats':
         return load_job_stats(safe_job(payload['run'], payload['case']))
@@ -530,6 +548,7 @@ def settings(smoke):
             'run_seconds': integer('RUN_SECONDS', 0, minimum=0),
             'stop_after_run_stats': os.environ.get('FLEXCOMP_STOP_AFTER_RUN_STATS') == '1',
             'disable_throughput_log': os.environ.get('FLEXCOMP_DISABLE_THROUGHPUT_LOG') == '1',
+            'release_after_run_stats': os.environ.get('FLEXCOMP_RELEASE_AFTER_RUN_STATS') == '1',
             'post_run_seconds': integer('POST_RUN_SECONDS', 0, minimum=0),
             'update_rate_per_cn': 0,
             'value_size': 400, 'scan_schema_version': 3,
@@ -681,6 +700,38 @@ def wait_for_clients(run, case, benchmark_deadline):
         time.sleep(delay)
 
 
+def wait_for_run_stats(run, case, benchmark_deadline):
+    last_report = 0
+    while True:
+        interrupted()
+        now = time.monotonic()
+        if now >= benchmark_deadline:
+            raise TimeoutError(case + ': clients did not all report RUN statistics before timeout')
+        statuses = all_rpc('status', {'run': run, 'case': case},
+                           timeout=min(35, max(0.05, benchmark_deadline - now)))
+        for node, _ in COMPUTES:
+            status = statuses.get(node, {})
+            if 'error' in status:
+                raise RuntimeError('node{} status failed: {}'.format(node, status['error']))
+            if status.get('exit') is not None:
+                raise RuntimeError('node{} exited before all RUN statistics were collected'.format(node))
+            if not status.get('worker_running') and not status.get('running'):
+                raise RuntimeError('node{} worker vanished before reporting RUN statistics'.format(node))
+        completed = [node for node, _ in COMPUTES if statuses[node].get('run_stats')]
+        server = statuses.get(MEMORY_NODE, {})
+        if len(completed) < len(COMPUTES) and (
+                'error' in server or server.get('exit') is not None or not server.get('running')):
+            raise RuntimeError(case + ': memory server stopped before all clients reported RUN statistics')
+        if len(completed) == len(COMPUTES):
+            print(case + ': all compute nodes reported RUN throughput and latency', flush=True)
+            return
+        if now - last_report >= 30:
+            print(case + ': RUN statistics received from {}; waiting for {}'.format(
+                completed, [node for node, _ in COMPUTES if node not in completed]), flush=True)
+            last_report = now
+        time.sleep(1)
+
+
 def run_case(run, case, config, thread, workload, distribution):
     interrupted()
     deadline = time.monotonic() + config['timeout']
@@ -710,8 +761,16 @@ def run_case(run, case, config, thread, workload, distribution):
                             'post_run_seconds': config['post_run_seconds'],
                             'stop_after_run_stats': config.get('stop_after_run_stats', False),
                             'disable_throughput_log': config.get('disable_throughput_log', False),
+                            'release_after_run_stats': config.get('release_after_run_stats', False),
                             'expected_scans': expected_scan_count(
                                 workload, transaction_count, compute_index)})
+    if config.get('release_after_run_stats'):
+        wait_for_run_stats(run, case, deadline)
+        released = all_rpc('release-run-stats', {'run': run, 'case': case},
+                           nodes=[node for node, _ in COMPUTES])
+        errors = [result['error'] for result in released.values() if 'error' in result]
+        if errors:
+            raise RuntimeError('Could not release completed clients: ' + '; '.join(errors))
     return wait_for_clients(run, case, deadline)
 
 

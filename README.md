@@ -121,12 +121,16 @@ million records with the default 400-byte values. Insert, update, and read
 each run 100 million operations, while scan runs 1 million operations. Every
 compute node uses 60 worker threads. The runner extracts the
 four-node aggregate throughput and the mean RUN-stage latency from each client
-log, then writes two grouped bar charts. FlexComp reports these measurements
-before its cross-node post-run synchronization. The controller stops the case
-after all four clients have reported their results. The runner stores this
-experiment under its own output directory, runs one system/workload case at a
-time, skips one-second throughput logging, terminates leftover AE `ycsbc`
-processes before each case, and waits 60 seconds after each case.
+log, then writes two grouped bar charts. Each client reports its local RUN
+operation count, throughput, and mean latency before the post-run synchronization.
+Clients stay connected until the controller has received results from all four
+compute nodes. The controller then releases them together. Each client flushes
+its output and exits immediately, bypassing database teardown. The runner stops
+the memory server and verifies cleanup before advancing to the next case.
+The runner stores this experiment under its own output directory, runs one
+system/workload case at a time, skips one-second throughput logging, terminates
+leftover AE `ycsbc` processes before each case, and waits 60 seconds between
+consecutive cases. The complete matrix has 16 cases and 15 cooldown intervals.
 
 Build the binaries first if this is a fresh checkout, then run on the
 configured controller:
