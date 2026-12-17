@@ -10,7 +10,7 @@
   ],
   "preload": 100000000,
   "transactions": 100000000,
-  "run_seconds": 1800,
+  "run_seconds": 1500,
   "update_rate_per_cn": 0,
   "gc_high_water_gib": 18,
   "gc_low_water_gib": 15,

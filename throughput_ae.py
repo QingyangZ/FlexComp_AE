@@ -31,7 +31,7 @@ CONTROLLER = "skv-node7"
 MEMORY_NODE = "skv-node2"
 CONNECTION = "10.0.0.66 10.0.0.64 10.0.0.63 10.0.0.67\n10.0.0.62\n"
 CASE = "01-zipfian-update-only-t5"
-DURATION = 1800
+DURATION = 1500
 SECOND_WORKLOADS = ("insert-only", "update-only", "read-only", "scan-only")
 SECOND_RUN_WORKLOADS = SECOND_WORKLOADS
 SSH = ("ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
@@ -416,9 +416,9 @@ def plot(data_dir, output):
         series[name] = read_total(csv_file)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
                          "pdf.fonttype": 42})
-    fig, axes = plt.subplots(2, 2, figsize=(10, 6), sharex=True, sharey=True)
-    fig.subplots_adjust(left=0.09, right=0.96, bottom=0.145, top=0.92,
-                        wspace=0.18, hspace=0.25)
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.105, right=0.947, bottom=0.135, top=0.93,
+                        wspace=0.17, hspace=0.23)
     upper = max(8.75, max(max(values) for values in series.values()) * 1.12)
     for ax, (name, values) in zip(axes.flat, series.items()):
         average = sum(values) / DURATION
@@ -432,13 +432,13 @@ def plot(data_dir, output):
         label = "Disaggre-RocksDB" if name == "RocksDB" else name
         ax.set_title(label, fontsize=20, fontweight="bold", pad=6)
         ax.set(xlim=(0, DURATION), ylim=(0, upper))
-        ax.set_xticks(range(0, DURATION + 1, 600))
+        ax.set_xticks(range(0, DURATION + 1, 500))
         ax.set_yticks(range(0, int(upper) + 1, 2))
         ax.grid(color="#d8e1e8", linewidth=0.6)
         ax.set_axisbelow(True)
-        ax.tick_params(labelsize=18)
-    fig.supylabel("Throughput (MOPS)", x=0.015, y=0.533, fontsize=20)
-    fig.supxlabel("Elapsed Time (s)", x=0.525, y=0.02, fontsize=20)
+        ax.tick_params(labelsize=22)
+    fig.supylabel("Throughput (MOPS)", x=0.012, y=0.533, fontsize=24)
+    fig.supxlabel("Elapsed Time (s)", x=0.526, y=0.015, fontsize=24)
     fig.savefig(output)
     plt.close(fig)
     print(output, flush=True)
@@ -463,6 +463,8 @@ def run_all(output, systems, finite=False):
     builds = {}
     for name in systems:
         mode = VARIANTS[name]
+        if not finite and configuration(name)["run_seconds"] != DURATION:
+            raise ValueError(f"Expected run_seconds={DURATION} in configs/{name}.json")
         staging = BUILD_ROOT / name
         if (staging / "runtime/active.json").exists():
             raise RuntimeError(f"{name} has an active run under {staging}")

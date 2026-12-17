@@ -24,9 +24,11 @@ The goal is to demonstrate improved write-intensive performance while maintainin
 
 ### Sustained Update
 
-This experiment measures aggregate throughput over a 1,800-second update-only workload, following a 100-million-record load. It uses five worker threads per compute node and four compute nodes.
+This experiment measures aggregate throughput over a 1,500-second update-only workload, following a 100-million-record load. It uses five worker threads per compute node and four compute nodes.
 
 The goal is to demonstrate that FlexComp sustains relatively stable throughput under prolonged write pressure, supporting the claim that its performance gains persist as deferred maintenance becomes necessary. We expect higher average throughput than the baselines and relatively stable performance throughout the run. Each panel shows one-second aggregate throughput samples and the average over the full interval.
+
+The reference figure uses the first 1,500 seconds of each archived 1,800-second run.
 
 ![Sustained update throughput](reference/throughput-total-2x2.png)
 
@@ -108,18 +110,18 @@ To plot the archived final results, run `python3 throughput_ae.py plot-second`. 
 
 ### Sustained Update
 
-**Allow 2–3 hours for all four systems** (about 2 hours 25 minutes in recent runs). Each system runs 30 minutes of updates, plus loading and post-run observation. The estimate includes cooldowns.
+**Allow about 2 hours 5 minutes for all four systems.** Each system runs 25 minutes of updates. The estimate includes loading, 120 seconds of post-run observation per system, and cooldowns.
 
 ```bash
 ./run.sh --result-name "$RUN"
 ./plot.sh --result-name "$RUN"
 ```
 
-Follow `results/$RUN/sustained-update/<system>/controller.log` for status messages about every 30 seconds while the launcher waits for clients. During the update phase, the original terminal also reports per-node and total throughput at 15-second intervals as samples arrive. Look for increasing elapsed times up to `1800s`. Throughput reports pause during loading, post-run observation, and cooldowns.
+Follow `results/$RUN/sustained-update/<system>/controller.log` for status messages about every 30 seconds while the launcher waits for clients. During the update phase, the original terminal also reports per-node and total throughput at 15-second intervals as samples arrive. Look for increasing elapsed times up to `1500s`. Throughput reports pause during loading, post-run observation, and cooldowns.
 
 Each system's directory contains `throughput-all.csv`, parameters, and a completion summary. The plot is saved as `results/$RUN/sustained-update/throughput-total-2x2.pdf`. Refer to Section 2 for the expected results.
 
-To plot the archived final results, run `./plot.sh`. This writes `throughput-total-2x2.pdf` at the repository root. The archived dLSM run has complete 1,800-second throughput samples from all four compute nodes, while its completion summary records the earlier launcher's exit-evidence timeout.
+To reproduce the reference figure, run `./plot.sh`. It uses seconds 1–1,500 of the original CSVs for both the traces and averages and writes `throughput-total-2x2.pdf` at the repository root. The archived dLSM run has complete 1,800-second throughput samples from all four compute nodes, while its completion summary records the earlier launcher's exit-evidence timeout.
 
 ## 6. Directory Structure
 

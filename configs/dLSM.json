@@ -10,7 +10,7 @@
   ],
   "preload": 100000000,
   "transactions": 100000000,
-  "run_seconds": 1800,
+  "run_seconds": 1500,
   "post_run_seconds": 120,
   "update_rate_per_cn": 0,
   "value_size": 400,
