@@ -64,6 +64,8 @@ def read_run_metrics(job):
     except OSError:
         return metrics
     patterns = {
+        'load_mops': r'Stage \[LOAD\] \| Time: [^|]+\| MOPS: ([0-9.eE+-]+)',
+        'load_avg_latency_us': r'Stage \[LOAD\] \| Avg Latency: ([0-9.eE+-]+) us',
         'run_mops': r'Stage \[RUN \] \| Time: [^|]+\| MOPS: ([0-9.eE+-]+)',
         'run_avg_latency_us': r'Stage \[RUN \] \| Avg Latency: ([0-9.eE+-]+) us',
     }

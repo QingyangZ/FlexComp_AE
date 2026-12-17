@@ -33,6 +33,7 @@ CONNECTION = "10.0.0.66 10.0.0.64 10.0.0.63 10.0.0.67\n10.0.0.62\n"
 CASE = "01-zipfian-update-only-t4"
 DURATION = 1800
 SECOND_WORKLOADS = ("insert-only", "update-only", "read-only", "scan-only")
+SECOND_RUN_WORKLOADS = ("update-only", "read-only", "scan-only")
 SSH = ("ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
        "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no")
 ENV_KEYS = {
@@ -103,6 +104,7 @@ def build(source, staging, mode, jobs):
         f'#define NEARDATACOMPACTION {mode}\n')
     (staging / "ndc.cmake").write_text(
         'set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/db/db_impl.cc"\n'
+        '  "${CMAKE_CURRENT_SOURCE_DIR}/memory_node/memory_node_keeper.cpp"\n'
         '  APPEND PROPERTY COMPILE_OPTIONS "-include;${CMAKE_CURRENT_LIST_DIR}/ndc.h")\n')
     build_dir = staging / "build"
     with (staging / "build.log").open("w") as log:
@@ -319,7 +321,7 @@ def run_second(output, systems):
         builds[name] = build_info["binary_sha256"]
 
     case_index = 0
-    for workload in SECOND_WORKLOADS:
+    for workload in SECOND_RUN_WORKLOADS:
         for name in systems:
             if case_index:
                 print(f"Waiting 60 seconds before {name} {workload}", flush=True)
@@ -335,7 +337,6 @@ def run_second(output, systems):
                            "distributions": ["zipfian"], "preload": 100000000,
                            "transactions": 100000000,
                            "transactions_by_workload": {
-                               "insert-only": 100000000,
                                "update-only": 100000000,
                                "read-only": 100000000,
                                "scan-only": 1000000,
@@ -355,6 +356,10 @@ def run_second(output, systems):
             client_rows = next(iter(run_summary["cases"]))["clients"].values()
             if len([row for row in client_rows if row.get("run_mops") is not None]) != len(NODES):
                 raise RuntimeError(f"Missing final throughput/latency results for {name} {workload}")
+            if workload == "read-only" and any(
+                    row.get("load_mops") is None or row.get("load_avg_latency_us") is None
+                    for row in run_summary["cases"][0]["clients"].values()):
+                raise RuntimeError(f"Missing LOAD throughput/latency results for {name}")
             print(f"Completed {name} {workload}", flush=True)
 
     plot_finite(output, output / "throughput-latency-2x2.pdf")
@@ -509,15 +514,31 @@ def finite_stats(data_dir):
     stats = {workload: {} for workload in SECOND_WORKLOADS}
     for name in VARIANTS:
         for workload in SECOND_WORKLOADS:
-            summary = json.loads((data_dir / name / workload / "summary.json").read_text())
+            source_workload = "read-only" if workload == "insert-only" else workload
+            stage = "load" if workload == "insert-only" else "run"
+            summary_file = data_dir / name / source_workload / "summary.json"
+            summary = json.loads(summary_file.read_text())
             case = summary["cases"][0]
-            clients = case["clients"].values()
-            values = [client for client in clients if client.get("run_mops") is not None]
-            if len(values) != len(NODES):
-                raise ValueError(f"{name} {workload}: summary lacks final metrics")
+            if not summary.get("success") or not summary.get("cleanup_complete") or not case.get("success"):
+                raise ValueError(f"{name} {source_workload}: case did not complete successfully")
+            clients = list(case["clients"].values())
+            throughput_key = stage + "_mops"
+            latency_key = stage + "_avg_latency_us"
+            if len(clients) != len(NODES) or any(
+                    not client.get("success") or client.get("returncode") != 0
+                    or not isinstance(client.get(throughput_key), (int, float))
+                    or not isinstance(client.get(latency_key), (int, float))
+                    for client in clients):
+                raise ValueError(f"{name} {workload}: summary lacks valid {stage.upper()} metrics")
+            if any(not math.isfinite(client[key]) or client[key] < 0
+                   for client in clients for key in (throughput_key, latency_key)):
+                raise ValueError(f"{name} {workload}: invalid {stage.upper()} metrics")
             stats[workload][name] = {
-                "throughput_mops": sum(client["run_mops"] for client in values),
-                "latency_us": sum(client["run_avg_latency_us"] for client in values) / len(values),
+                "throughput_mops": sum(client[throughput_key] for client in clients),
+                "latency_us": sum(client[latency_key] for client in clients) / len(clients),
+                "measurement_stage": stage.upper(),
+                "source_workload": source_workload,
+                "source_summary": str(summary_file),
             }
     return stats
 
@@ -545,8 +566,7 @@ def plot_finite(data_dir, output):
             bars_by_system.append(ax.bar(positions + (index - 1.5) * width, values,
                                          width=width, color=colors[index], label=labels[index]))
         ax.set_ylabel(ylabel, fontsize=16)
-        ax.set_xticks(positions, [workload[:-5] if workload.endswith("-only") else workload
-                                   for workload in workloads])
+        ax.set_xticks(positions, ["Insert (LOAD)", "Update", "Read", "Scan"])
         ax.tick_params(axis="x", labelsize=12)
         ax.tick_params(axis="y", labelsize=12)
         ax.grid(axis="y", color="#d8e1e8", linewidth=0.6)

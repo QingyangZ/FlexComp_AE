@@ -14,6 +14,9 @@ Each panel includes the average aggregate throughput over the same window.
 Disaggre-RocksDB uses the dLSM build with near-data compaction disabled
 and is stored under the `RocksDB` system key. The three baseline modes share the
 bundled dLSM source tree. Each build compiles its own `Server` and `ycsbc`.
+The build script applies each variant's compaction mode to both
+`db/db_impl.cc` and `memory_node/memory_node_keeper.cpp`, so the compute and
+memory nodes use the same placement configuration.
 
 ## Reproduce the figure from archived data
 
@@ -115,22 +118,28 @@ python3 throughput_ae.py all --output results/reproduction
 
 ## Run the 60-thread operation comparison
 
-The second experiment runs `insert-only`, `update-only`, `read-only`, and
-`scan-only` for every system. Each case starts from a fresh server, loads 100
-million records with the default 400-byte values. Insert, update, and read
-each run 100 million operations, while scan runs 1 million operations. Every
-compute node uses 60 worker threads. The runner extracts the
-four-node aggregate throughput and the mean RUN-stage latency from each client
-log, then writes two grouped bar charts. Each client reports its local RUN
-operation count, throughput, and mean latency before the post-run synchronization.
-Clients stay connected until the controller has received results from all four
-compute nodes. The controller then releases them together. Each client flushes
-its output and exits immediately, bypassing database teardown. The runner stops
-the memory server and verifies cleanup before advancing to the next case.
-The runner stores this experiment under its own output directory, runs one
-system/workload case at a time, skips one-second throughput logging, terminates
-leftover AE `ycsbc` processes before each case, and waits 60 seconds between
-consecutive cases. The complete matrix has 16 cases and 15 cooldown intervals.
+The second experiment reports Insert (LOAD), Update, Read, and Scan for every
+system. Each compute node uses 60 worker threads and the default 400-byte
+values. Each Update, Read, or Scan case starts a fresh server and loads 100
+million records across the four compute nodes. Update and Read each execute
+100 million RUN operations. Scan executes 1 million RUN operations.
+
+Insert (LOAD) uses the throughput and average latency of the 100-million-record
+LOAD phase from the Read case. The chart labels this measurement as
+`Insert (LOAD)`. The other three categories use their respective RUN metrics.
+Aggregate throughput is the sum of the four per-node MOPS measurements.
+Average latency is weighted equally across nodes, which each execute the same
+number of operations. The summary JSON records the measurement stage and
+source case for each bar.
+
+Clients report LOAD and RUN throughput and latency before post-run
+synchronization. Clients stay connected until the controller receives RUN
+results from all four compute nodes, then the controller releases them together.
+Each client flushes its output and exits immediately, bypassing database
+teardown. The runner stops the memory server and verifies cleanup before
+advancing. It suppresses one-second throughput logging, terminates leftover AE
+`ycsbc` processes before each case, and waits 60 seconds between consecutive
+cases. The complete matrix contains 12 cases and 11 cooldown intervals.
 
 Build the binaries first if this is a fresh checkout, then run on the
 configured controller:

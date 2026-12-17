@@ -1051,6 +1051,11 @@ int main(const int argc, const char *argv[])
 #ifdef DMTREE_LATENCY
         run_latency_stats = collect_latency_stats(num_threads);
 #endif
+        const double load_mops = total_load_sum / load_duration / 1e6;
+        cout << "Stage [LOAD] | Time: " << load_duration << "s | MOPS: " << load_mops << endl;
+#ifdef DMTREE_LATENCY
+        cout << "Stage [LOAD] | Avg Latency: " << load_latency_stats.avg_latency_us << " us" << endl;
+#endif
         const double run_mops = total_run_sum / run_duration / 1e6;
         cout << "Stage [RUN ] | Time: " << run_duration << "s | MOPS: " << run_mops << endl;
 #ifdef DMTREE_LATENCY
