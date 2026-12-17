@@ -28,8 +28,6 @@ This experiment measures aggregate throughput over a 1,500-second update-only wo
 
 The goal is to demonstrate that FlexComp sustains relatively stable throughput under prolonged write pressure, supporting the claim that its performance gains persist as deferred maintenance becomes necessary. We expect higher average throughput than the baselines and relatively stable performance throughout the run. Each panel shows one-second aggregate throughput samples and the average over the full interval.
 
-The reference figure uses the first 1,500 seconds of each archived 1,800-second run.
-
 ![Sustained update throughput](reference/throughput-total-2x2.png)
 
 ## 3. Deployment and Dependencies
@@ -121,7 +119,7 @@ Follow `results/$RUN/sustained-update/<system>/controller.log` for status messag
 
 Each system's directory contains `throughput-all.csv`, parameters, and a completion summary. The plot is saved as `results/$RUN/sustained-update/throughput-total-2x2.pdf`. Refer to Section 2 for the expected results.
 
-To reproduce the reference figure, run `./plot.sh`. It uses seconds 1–1,500 of the original CSVs for both the traces and averages and writes `throughput-total-2x2.pdf` at the repository root. The archived dLSM run has complete 1,800-second throughput samples from all four compute nodes, while its completion summary records the earlier launcher's exit-evidence timeout.
+To reproduce the reference figure, run `./plot.sh`. This writes `throughput-total-2x2.pdf` at the repository root.
 
 ## 6. Directory Structure
 
