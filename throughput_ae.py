@@ -547,19 +547,20 @@ def plot_finite(data_dir, output):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import ScalarFormatter
 
     stats = finite_stats(data_dir)
     labels = ["Disaggre-RocksDB" if name == "RocksDB" else name for name in VARIANTS]
     workloads = list(SECOND_WORKLOADS)
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.spines.top": False,
                          "pdf.fonttype": 42})
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
+    fig, axes = plt.subplots(1, 2, figsize=(13.8, 5.6))
     colors = ["#17648a", "#d28b26", "#668c3c", "#ae4b25"]
     import numpy as np
     positions = np.arange(len(workloads))
     width = 0.8 / len(VARIANTS)
     for ax, key, ylabel in zip(axes, ("throughput_mops", "latency_us"),
-                                  ("Throughput (MOPS)", "Average latency (us)")):
+                                  ("Throughput (MOPS)", "Average latency (us, log scale)")):
         bars_by_system = []
         for index, name in enumerate(VARIANTS):
             values = [stats[workload][name][key] for workload in workloads]
@@ -571,14 +572,36 @@ def plot_finite(data_dir, output):
         ax.tick_params(axis="y", labelsize=12)
         ax.grid(axis="y", color="#d8e1e8", linewidth=0.6)
         ax.set_axisbelow(True)
+        if key == "latency_us":
+            ax.set_yscale("log")
+            ax.yaxis.set_major_formatter(ScalarFormatter())
+            minimum = min(stats[workload][name][key] for workload in workloads for name in VARIANTS)
+            maximum = max(stats[workload][name][key] for workload in workloads for name in VARIANTS)
+            ax.set_ylim(minimum * 0.5, maximum * 2)
+        else:
+            ax.margins(y=0.18)
         for bars in bars_by_system:
             for bar in bars:
-                ax.annotate(f"{bar.get_height():.2f}",
-                            (bar.get_x() + bar.get_width() / 2, bar.get_height()),
-                            xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8)
-    axes[0].legend(fontsize=9, ncol=2, loc="upper left")
-    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.16, top=0.94, wspace=0.28)
+                value = bar.get_height()
+                precision = 2
+                rotation = 0
+                if key == "latency_us":
+                    precision = 1
+                elif value < 1:
+                    precision = 3
+                    rotation = 90
+                label = f"{value:.{precision}f}"
+                ax.annotate(label,
+                            (bar.get_x() + bar.get_width() / 2, value),
+                            xytext=(0, 4), textcoords="offset points", ha="center",
+                            va="bottom", fontsize=8, rotation=rotation)
+    handles, legend_labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, legend_labels, fontsize=11, ncol=4, loc="upper center",
+               bbox_to_anchor=(0.5, 0.99), frameon=False)
+    fig.subplots_adjust(left=0.075, right=0.98, bottom=0.14, top=0.84, wspace=0.27)
     fig.savefig(output)
+    if output.suffix.lower() == ".pdf":
+        fig.savefig(output.with_suffix(".png"), dpi=180)
     (data_dir / "throughput-latency.json").write_text(json.dumps(stats, indent=2) + "\n")
     plt.close(fig)
     print(output, flush=True)

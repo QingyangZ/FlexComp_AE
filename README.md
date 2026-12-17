@@ -150,8 +150,9 @@ python3 throughput_ae.py second --output results/operation-comparison
 ```
 
 The output directory contains a `summary.json` and controller log for each
-system/workload pair, plus `throughput-latency.json` and
-`throughput-latency-2x2.pdf`. The workload and thread settings for this
+system/workload pair, plus `throughput-latency.json`,
+`throughput-latency-2x2.pdf`, and its PNG preview. The latency chart uses a
+logarithmic y-axis labeled in microseconds. The workload and thread settings for this
 experiment are selected by the `second` command and do not modify the first
 experiment's configuration files.
 
