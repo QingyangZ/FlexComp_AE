@@ -16,7 +16,7 @@ This artifact evaluates FlexComp through two experiments against three baselines
 
 ### Microbenchmark
 
-The microbenchmark measures Insert, Update, Read, and Scan throughput and average latency using YCSB, with 60 worker threads per compute node. Each case first loads 100 million records with 400-byte values across four compute nodes. Update and Read then execute 100 million operations. The packaged Insert case executes 80 million operations, matching the final archived run. Scan executes 1 million operations to shorten evaluation time.
+The microbenchmark measures Insert, Update, Read, and Scan throughput and average latency using YCSB, with 60 worker threads per compute node. Each case first loads 100 million records with 400-byte values across four compute nodes. Insert, Update and Read then execute 100 million operations. Scan executes 1 million operations to shorten evaluation time.
 
 The goal is to demonstrate improved write-intensive performance while maintaining read and scan performance comparable to the baselines. We expect a moderate improvement in Insert throughput, a substantial improvement in Update throughput, and competitive Read and Scan performance. Throughput is summed across the four compute nodes, and average latency is averaged across nodes. The latency chart uses a logarithmic y-axis.
 
@@ -32,7 +32,9 @@ The goal is to demonstrate that FlexComp sustains relatively stable throughput u
 
 ## 3. Deployment and Dependencies
 
-We can provide access to our evaluation servers, where deployment, dependency installation, and compilation have already been completed. To request access, leave your SSH public key in the Comments section of the HotCRP submission. Users of these servers can proceed directly to Section 5.
+Our evaluation servers already have the dependencies installed and the artifact compiled. To request access, leave your SSH public key in the Comments section of the HotCRP submission or email it to [zhangqingyang@mail.ustc.edu.cn](mailto:zhangqingyang@mail.ustc.edu.cn).
+
+**Only one evaluator can run experiments on the cluster at a time.** Please suggest a time window and include your time zone in the HotCRP Comments so we can coordinate access. On the controller (`skv-node7`), the artifact is in `/home/kvgroup/zqy/FlexComp_AE`. You can go directly to Section 5.
 
 For deployment on your own cluster, clone the repository on the controller.
 
@@ -75,32 +77,47 @@ This compiles separate `Server` and `ycsbc` binaries for all four systems under 
 
 ## 5. Running the Experiments
 
-Run the commands below from the repository root on the controller. The systems run sequentially, with a 60-second cooldown between cases.
+On the controller, open the repository and choose a unique name for your results. Replace `reviewer7-run1` with your own name for this run. Use letters, digits, dots, underscores, or hyphens, starting with a letter or digit.
+
+```bash
+cd /home/kvgroup/zqy/FlexComp_AE  # On the supplied controller
+RUN=reviewer7-run1
+```
+
+Use the same `RUN` for both experiments and their plots. Each experiment gets a separate directory under `results/$RUN/`. Choose a fresh name when repeating an experiment to avoid overwriting results. You can still use `--output PATH` instead of `--result-name "$RUN"` to specify an experiment directory directly.
+
+The runner prints the current case and its log path. In a second terminal on the controller, run `tail -f` followed by that path. Press Ctrl+C in the **log terminal** to stop following the log. A 60-second pause between cases is normal. After saving the results and confirming that the processes have stopped, the runner removes that case's temporary runtime directory on all five nodes. The controller logs, parameters, and summaries remain in your results directory.
 
 ### Microbenchmark
 
+**Allow about 75 minutes for all 16 cases.** Recent runs took about 57 minutes in total, plus 15 one-minute cooldowns and deployment time.
+
 ```bash
-python3 throughput_ae.py second --output results/microbenchmark
+python3 throughput_ae.py second --result-name "$RUN"
 ```
 
-The runner executes all four systems and workloads, then automatically generates the throughput and latency bar charts. Results are saved under `results/microbenchmark/<system>/<workload>/`. The output directory also contains `throughput-latency.json`, `throughput-latency-2x2.pdf`, and its PNG preview. Refer to Section 2 for the expected results.
+Follow `results/$RUN/microbenchmark/<system>/<workload>/controller.log`. For example, the first case uses `RocksDB/insert-only/controller.log` under the microbenchmark directory. While waiting for final measurements, the launcher prints `RUN statistics received from ...; waiting for ...` about every 30 seconds. The same list may repeat during loading and execution. Look for `Completed <system> <workload>` in the original terminal after each case.
 
-To regenerate the charts from this run, use the following command.
+The runner generates `throughput-latency.json`, `throughput-latency-2x2.pdf`, and a PNG preview in `results/$RUN/microbenchmark/`. Refer to Section 2 for the expected results. To regenerate the charts, run the following command.
 
 ```bash
-python3 throughput_ae.py plot-second --output results/microbenchmark
+python3 throughput_ae.py plot-second --result-name "$RUN"
 ```
 
 To plot the archived final results, run `python3 throughput_ae.py plot-second`. The archived Insert results come from the final 80-million-operation insert run, and Update, Read, and Scan come from the preceding successful full run.
 
 ### Sustained Update
 
+**Allow 2–3 hours for all four systems** (about 2 hours 25 minutes in recent runs). Each system runs 30 minutes of updates, plus loading and post-run observation. The estimate includes cooldowns.
+
 ```bash
-./run.sh --output results/sustained-update
-./plot.sh --output results/sustained-update
+./run.sh --result-name "$RUN"
+./plot.sh --result-name "$RUN"
 ```
 
-Results are saved under `results/sustained-update/<system>/`, including throughput CSVs, parameters, and completion summaries. The generated figure is `results/sustained-update/throughput-total-2x2.pdf`. The four update phases take two hours in total, plus loading, cooldown, and post-run observation. Refer to Section 2 for the expected results.
+Follow `results/$RUN/sustained-update/<system>/controller.log` for status messages about every 30 seconds while the launcher waits for clients. During the update phase, the original terminal also reports per-node and total throughput at 15-second intervals as samples arrive. Look for increasing elapsed times up to `1800s`. Throughput reports pause during loading, post-run observation, and cooldowns.
+
+Each system's directory contains `throughput-all.csv`, parameters, and a completion summary. The plot is saved as `results/$RUN/sustained-update/throughput-total-2x2.pdf`. Refer to Section 2 for the expected results.
 
 To plot the archived final results, run `./plot.sh`. This writes `throughput-total-2x2.pdf` at the repository root. The archived dLSM run has complete 1,800-second throughput samples from all four compute nodes, while its completion summary records the earlier launcher's exit-evidence timeout.
 
@@ -115,7 +132,7 @@ To plot the archived final results, run `./plot.sh`. This writes `throughput-tot
 | `build.sh`, `run.sh`, `plot.sh` | Convenience scripts |
 | `reference/<system>/` | Final sustained-update CSVs and metadata |
 | `reference/operations/` | Final microbenchmark data and figures |
-| `build/<system>/` | Generated binaries, build logs, and node-local runtime logs |
-| `results/<run>/` | Collected experiment results and generated figures |
+| `build/<system>/` | Generated binaries, build logs, and temporary node-local runtime files |
+| `results/<run>/<experiment>/` | Collected experiment results and generated figures |
 
 The source trees retain their license files. Generated `build/` and `results/` directories are excluded from Git.

@@ -205,6 +205,43 @@ def save_samples(output, samples):
             writer.writerows(dict(row, node=node) for row in rows)
 
 
+def remove_runtime(run_dir, summary):
+    """Remove only the finished run after copying its results to the controller."""
+    if not summary.get("cleanup_complete"):
+        print(f"Process cleanup incomplete, retaining {run_dir} on all nodes", file=sys.stderr)
+        return
+    if (summary.get("run") != run_dir.name
+            or not re.fullmatch(r"[0-9]{8}-[0-9]{6}-[0-9a-f]{8}", run_dir.name)
+            or run_dir.parent.name != "runtime"):
+        raise ValueError(f"Unexpected runtime directory: {run_dir}")
+
+    # Use the same checks on each node, including the controller.
+    script = """
+import shutil
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+if path.resolve() != path or path.is_symlink() or (path.parent / 'active.json').exists():
+    raise RuntimeError(f'Unsafe or active runtime directory: {path}')
+if path.exists():
+    shutil.rmtree(path)
+"""
+    failures = []
+    for node in (MEMORY_NODE, *NODES):
+        try:
+            if node == CONTROLLER:
+                subprocess.run([sys.executable, "-c", script, run_dir], check=True)
+            else:
+                remote(node, "python3", "-c", script, run_dir)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f"{node} runtime cleanup failed: {exc}", file=sys.stderr)
+            failures.append(node)
+    if failures:
+        raise OSError(f"Could not remove {run_dir} on {', '.join(failures)}")
+    print(f"Removed temporary run {run_dir.name} on all nodes", flush=True)
+
+
 def run_variant(name, staging, output, config, finite=False):
     launcher = [sys.executable, str(staging / "scripts/flexcomp_cluster.py")]
     logfile = output / "controller.log"
@@ -261,19 +298,8 @@ def run_variant(name, staging, output, config, finite=False):
                     if source.exists():
                         shutil.copy2(source, output / file)
                 saved_summary = output / "summary.json"
-                cleanup_complete = (saved_summary.exists()
-                                    and json.loads(saved_summary.read_text()).get("cleanup_complete"))
-                if cleanup_complete:
-                    cache = run_dir / case / "work/entry.data"
-                    cache.unlink(missing_ok=True)
-                    for node in NODES[:-1]:
-                        try:
-                            remote(node, "python3", "-c",
-                                   "import sys; from pathlib import Path; Path(sys.argv[1]).unlink(missing_ok=True)",
-                                   cache)
-                        except (OSError, subprocess.SubprocessError) as exc:
-                            print(f"{name} {node} generated cache cleanup failed: {exc}",
-                                  file=sys.stderr, flush=True)
+                if saved_summary.exists():
+                    remove_runtime(run_dir, json.loads(saved_summary.read_text()))
 
     if process.returncode != 0 or run_dir is None:
         raise RuntimeError(f"{name} exited with code {process.returncode}; see {logfile}")
@@ -607,12 +633,24 @@ def plot_finite(data_dir, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("build", "run", "plot", "plot-second", "second", "all"))
-    parser.add_argument("--output", type=Path,
-                        help="new results directory for run/all, results directory for plot")
+    destination = parser.add_mutually_exclusive_group()
+    destination.add_argument("--output", type=Path, help="explicit experiment directory")
+    destination.add_argument("--result-name",
+                             help="store or read results under results/NAME/<experiment>")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--systems", nargs="+", choices=tuple(VARIANTS),
                         help="run only these systems, in the standard order")
     args = parser.parse_args()
+    if args.result_name is not None:
+        if args.command == "build":
+            parser.error("--result-name is for running or plotting experiments")
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.result_name):
+            parser.error("Use a name starting with a letter or digit, followed by letters, digits, '.', '_' or '-'")
+        experiment = ("microbenchmark" if args.command in ("second", "plot-second")
+                      else "sustained-update")
+        args.output = HERE / "results" / args.result_name / experiment
+        if args.output.resolve() != args.output:
+            parser.error("Named result directories must not contain symbolic links")
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     if args.systems and args.command != "run":
