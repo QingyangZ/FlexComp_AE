@@ -28,7 +28,10 @@ With Python 3.8+ and Matplotlib 3.4+ installed, from the repository root run:
 
 This reads the four CSVs in `reference/` and writes
 `throughput-total-2x2.pdf` at the repository root. Plotting requires no
-RDMA cluster.
+RDMA cluster. The archived CSVs contain the final five-thread-per-node run
+from December 16, 2026. The dLSM completion summary records the former
+five-second exit-evidence timeout, while its CSV contains all 1,800 samples
+from each of the four compute nodes.
 
 ## Run the experiments
 
@@ -100,7 +103,7 @@ between cases. Memory-node snapshots before and after each pause are in
 `cooldown.log`. Cleanup also stops any surviving `ycsbc` process that
 matches the case's binary and working directory, which releases its threads.
 A failed case with confirmed cleanup is recorded as a
-failure and the remaining cases are attempted. Each uses four workers per compute node,
+failure and the remaining cases are attempted. Each uses five workers per compute node,
 160 GB on the memory node, 100 million preload records, 1,800 seconds of
 updates, and 120 seconds of post-run observation. The update phase alone
 takes two hours across the four cases. The runner reports throughput
@@ -118,16 +121,14 @@ python3 throughput_ae.py all --output results/reproduction
 
 ## Run the 60-thread operation comparison
 
-The second experiment reports Insert (LOAD), Update, Read, and Scan for every
-system. Each compute node uses 60 worker threads and the default 400-byte
-values. Each Update, Read, or Scan case starts a fresh server and loads 100
-million records across the four compute nodes. Update and Read each execute
-100 million RUN operations. Scan executes 1 million RUN operations.
+The second experiment reports Insert, Update, Read, and Scan for every system.
+Each compute node uses 60 worker threads and the default 400-byte values.
+Each case starts a fresh server and loads 100 million records across the four
+compute nodes. Insert executes 80 million RUN operations. Update and Read each
+execute 100 million RUN operations. Scan executes 1 million RUN operations.
 
-Insert (LOAD) uses the throughput and average latency of the 100-million-record
-LOAD phase from the Read case. The chart labels this measurement as
-`Insert (LOAD)`. The other three categories use their respective RUN metrics.
-Aggregate throughput is the sum of the four per-node MOPS measurements.
+All four chart categories use their respective RUN-stage throughput and average
+latency. Aggregate throughput is the sum of the four per-node MOPS measurements.
 Average latency is weighted equally across nodes, which each execute the same
 number of operations. The summary JSON records the measurement stage and
 source case for each bar.
@@ -139,7 +140,7 @@ Each client flushes its output and exits immediately, bypassing database
 teardown. The runner stops the memory server and verifies cleanup before
 advancing. It suppresses one-second throughput logging, terminates leftover AE
 `ycsbc` processes before each case, and waits 60 seconds between consecutive
-cases. The complete matrix contains 12 cases and 11 cooldown intervals.
+cases. The complete matrix contains 16 cases and 15 cooldown intervals.
 
 Build the binaries first if this is a fresh checkout, then run on the
 configured controller:
@@ -148,6 +149,19 @@ configured controller:
 ./build.sh --jobs 8
 python3 throughput_ae.py second --output results/operation-comparison
 ```
+
+The archived final operation-comparison results are in `reference/operations/`.
+Regenerate both bar charts from these results with the plotting-only command
+below. To plot a new run, pass `--output results/operation-comparison`.
+
+```bash
+python3 throughput_ae.py plot-second
+```
+
+The archived Insert data comes from the successful 80M-insert run on December
+17, 2026. Update, Read, and Scan come from the preceding successful full run on
+the same date. Each system/workload directory retains its own parameters,
+build manifest, run ID, and completion summary.
 
 The output directory contains a `summary.json` and controller log for each
 system/workload pair, plus `throughput-latency.json`,
@@ -163,7 +177,7 @@ experiment's configuration files.
 | `FlexComp/` | FlexComp source snapshot |
 | `baselines/` | dLSM source snapshot used for the three baseline builds |
 | `configs/` | Archived settings used by the runner |
-| `reference/` | Archived per-node, per-second throughput CSVs |
+| `reference/` | Final 5-thread, 1800-second CSVs and `operations/` completion summaries |
 | `build/<system>/build/` | Local CMake build directory, including `Server` and `ycsbc` |
 | `build/<system>/runtime/` | Launcher state and node-local logs |
 | `results/<run>/` | Collected CSVs, configurations, checksums, summaries, and the generated PDF |

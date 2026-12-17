@@ -1,0 +1,17 @@
+operation,system,run_ops,throughput_mops,latency_us,measurement_stage,source_workload,source_summary
+insert-only,RocksDB,80000000,9.45466,26.913674999999998,RUN,insert-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/RocksDB/insert-only/summary.json
+update-only,RocksDB,100000000,5.7650559999999995,43.422925,RUN,update-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/RocksDB/update-only/summary.json
+read-only,RocksDB,100000000,7.59676,31.613075000000006,RUN,read-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/RocksDB/read-only/summary.json
+scan-only,RocksDB,1000000,0.1417943,1792.45,RUN,scan-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/RocksDB/scan-only/summary.json
+insert-only,dLSM,80000000,9.36955,26.6628,RUN,insert-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/dLSM/insert-only/summary.json
+update-only,dLSM,100000000,0.536299,420.32675,RUN,update-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/dLSM/update-only/summary.json
+read-only,dLSM,100000000,1.1831669999999999,183.2675,RUN,read-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/dLSM/read-only/summary.json
+scan-only,dLSM,1000000,0.0738741,2939.5325000000003,RUN,scan-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/dLSM/scan-only/summary.json
+insert-only,CaaSLSM,80000000,8.72885,28.921425,RUN,insert-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/CaaSLSM/insert-only/summary.json
+update-only,CaaSLSM,100000000,6.691879999999999,36.997175,RUN,update-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/CaaSLSM/update-only/summary.json
+read-only,CaaSLSM,100000000,8.91882,27.03695,RUN,read-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/CaaSLSM/read-only/summary.json
+scan-only,CaaSLSM,1000000,0.15583740000000001,1625.57,RUN,scan-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/CaaSLSM/scan-only/summary.json
+insert-only,FlexComp,80000000,11.16853,22.043575,RUN,insert-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/FlexComp/insert-only/summary.json
+update-only,FlexComp,100000000,22.30705,11.399955,RUN,update-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/FlexComp/update-only/summary.json
+read-only,FlexComp,100000000,11.508890000000001,25.542099999999998,RUN,read-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/FlexComp/read-only/summary.json
+scan-only,FlexComp,1000000,0.3550497,658.3815000000001,RUN,scan-only,/home/kvgroup/zqy/FlexComp_AE/results/operation-comparison-20261217/FlexComp/scan-only/summary.json

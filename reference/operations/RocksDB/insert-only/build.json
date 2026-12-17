@@ -1,0 +1,13 @@
+{
+  "source": "/home/kvgroup/zqy/FlexComp_AE/baselines",
+  "near_data_compaction": 0,
+  "revision": "90e99607e55a2101734d7fa26b4ed060dcb21e27",
+  "working_tree": [
+    " M baselines/benchmarks/ycsbc.cc",
+    " M baselines/scripts/flexcomp_cluster.py"
+  ],
+  "binary_sha256": {
+    "Server": "e2924bee9962b9777dc4ab808d616c24ff5ae6fb230d6a7f60528d19d54a013f",
+    "ycsbc": "feecbeccd2d4dbff5fbfc01dc02c8191e43b5bb5e739790bbed29b3c923ab570"
+  }
+}

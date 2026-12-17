@@ -1,6 +1,6 @@
 {
   "threads": [
-    4
+    5
   ],
   "workloads": [
     "update-only"

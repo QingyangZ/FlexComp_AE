@@ -1,0 +1,823 @@
+{
+  "run": "20261216-130626-8efcb445",
+  "success": false,
+  "cases": [
+    {
+      "case": "01-zipfian-update-only-t5",
+      "success": false,
+      "error": "01-zipfian-update-only-t5: successful CN business-exit evidence arrived after the 5-second limit",
+      "cleanup_complete": false,
+      "stats": {
+        "schema_version": 3,
+        "run": "20261216-130626-8efcb445",
+        "case": "01-zipfian-update-only-t5",
+        "metrics_status": "incomplete",
+        "scope": "RUN scans on compute nodes only",
+        "expected_nodes": [
+          6,
+          4,
+          3,
+          7
+        ],
+        "expected_scans": null,
+        "nodes": {
+          "6": {
+            "schema_version": 3,
+            "status": "incomplete",
+            "node_id": 1,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 5,
+            "process_completed": false,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              }
+            ],
+            "problems": [
+              "scan-thread-0.csv: invalid/missing header for required schema 3",
+              "scan-thread-1.csv: invalid/missing header for required schema 3",
+              "scan-thread-2.csv: invalid/missing header for required schema 3",
+              "scan-thread-3.csv: invalid/missing header for required schema 3",
+              "scan-thread-4.csv: invalid/missing header for required schema 3",
+              "missing or invalid run-summary.json: [Errno 2] No such file or directory: '/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma/run-summary.json'",
+              "benchmark did not report successful completion"
+            ],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": null,
+            "totals": null,
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma.csv"
+          },
+          "4": {
+            "schema_version": 3,
+            "status": "incomplete",
+            "node_id": 3,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 5,
+            "process_completed": false,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              }
+            ],
+            "problems": [
+              "scan-thread-0.csv: invalid/missing header for required schema 3",
+              "scan-thread-1.csv: invalid/missing header for required schema 3",
+              "scan-thread-2.csv: invalid/missing header for required schema 3",
+              "scan-thread-3.csv: invalid/missing header for required schema 3",
+              "scan-thread-4.csv: invalid/missing header for required schema 3",
+              "missing or invalid run-summary.json: [Errno 2] No such file or directory: '/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma/run-summary.json'",
+              "benchmark did not report successful completion"
+            ],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": null,
+            "totals": null,
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma.csv"
+          },
+          "3": {
+            "schema_version": 3,
+            "status": "incomplete",
+            "node_id": 5,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 5,
+            "process_completed": false,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0
+              }
+            ],
+            "problems": [
+              "benchmark did not report successful completion"
+            ],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 5,
+              "workers": 5,
+              "scans_started": 0,
+              "scans_completed": 0,
+              "rows_written": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0
+            },
+            "totals": null,
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma.csv"
+          },
+          "7": {
+            "schema_version": 3,
+            "status": "incomplete",
+            "node_id": 7,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 5,
+            "process_completed": false,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0,
+                "invalid_header": true
+              }
+            ],
+            "problems": [
+              "scan-thread-0.csv: invalid/missing header for required schema 3",
+              "scan-thread-1.csv: invalid/missing header for required schema 3",
+              "scan-thread-2.csv: invalid/missing header for required schema 3",
+              "scan-thread-3.csv: invalid/missing header for required schema 3",
+              "scan-thread-4.csv: invalid/missing header for required schema 3",
+              "missing or invalid run-summary.json: [Errno 2] No such file or directory: '/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma/run-summary.json'",
+              "benchmark did not report successful completion"
+            ],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": null,
+            "totals": null,
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/dLSM/runtime/20261216-130626-8efcb445/01-zipfian-update-only-t5/scan-rdma.csv"
+          }
+        },
+        "problems": [
+          "node6: incomplete",
+          "node4: incomplete",
+          "node3: incomplete",
+          "node7: incomplete"
+        ],
+        "totals": null,
+        "observed_totals": {
+          "requested_entries": 0,
+          "returned_entries": 0,
+          "rdma_read_ops": 0,
+          "rdma_read_bytes": 0,
+          "rdma_read_completed_ops": 0,
+          "rdma_read_completed_bytes": 0,
+          "rdma_read_unpolled_ops": 0,
+          "rdma_read_errors": 0,
+          "seek_rdma_read_ops": 0,
+          "seek_rdma_read_bytes": 0,
+          "seek_rdma_read_completed_ops": 0,
+          "seek_rdma_read_completed_bytes": 0,
+          "next_rdma_read_ops": 0,
+          "next_rdma_read_bytes": 0,
+          "next_rdma_read_completed_ops": 0,
+          "next_rdma_read_completed_bytes": 0,
+          "value_rdma_read_ops": 0,
+          "value_rdma_read_bytes": 0,
+          "value_rdma_read_completed_ops": 0,
+          "value_rdma_read_completed_bytes": 0,
+          "table_open_rdma_read_ops": 0,
+          "table_open_rdma_read_bytes": 0,
+          "table_open_rdma_read_completed_ops": 0,
+          "table_open_rdma_read_completed_bytes": 0,
+          "other_rdma_read_ops": 0,
+          "other_rdma_read_bytes": 0,
+          "other_rdma_read_completed_ops": 0,
+          "other_rdma_read_completed_bytes": 0,
+          "sum_l0_files": 0,
+          "sum_logical_runs": 0,
+          "sum_root_child_count": 0,
+          "sum_sst_child_count": 0,
+          "sum_effective_child_count": 0,
+          "sum_effective_sst_child_count": 0,
+          "layout_samples": 0,
+          "seek_child_samples": 0,
+          "scans": 0,
+          "successful_scans": 0,
+          "failed_scans": 0,
+          "zero_read_scans": 0,
+          "rdma_read_min_bytes": null,
+          "scan_read_ops_min": null,
+          "scan_read_bytes_min": null,
+          "rdma_read_max_bytes": null,
+          "scan_read_ops_max": null,
+          "scan_read_bytes_max": null
+        },
+        "derived": {
+          "rdma_reads_per_scan": null,
+          "rdma_read_bytes_per_scan": null,
+          "rdma_bytes_per_read": null,
+          "zero_read_scan_ratio": null,
+          "phases": {
+            "seek": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "next": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "value": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "table_open": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "other": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            }
+          },
+          "layout_means_per_scan": {
+            "l0_files": null,
+            "logical_runs": null,
+            "root_child_count": null,
+            "sst_child_count": null,
+            "effective_child_count": null,
+            "effective_sst_child_count": null
+          }
+        },
+        "consolidation_metrics": {
+          "status": "disabled"
+        }
+      }
+    }
+  ],
+  "error": "01-zipfian-update-only-t5: successful CN business-exit evidence arrived after the 5-second limit",
+  "cleanup_complete": true
+}

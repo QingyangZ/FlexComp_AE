@@ -1,0 +1,2779 @@
+{
+  "run": "20261217-120911-a4800e40",
+  "success": true,
+  "cases": [
+    {
+      "case": "01-zipfian-scan-only-t60",
+      "success": true,
+      "clients": {
+        "6": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T12:12:00+0800",
+          "run_stats_complete": true,
+          "load_mops": 5.44001,
+          "load_avg_latency_us": 9.51727,
+          "run_mops": 0.0361429,
+          "run_avg_latency_us": 1624.52,
+          "scan_metrics_status": "complete"
+        },
+        "4": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T12:12:00+0800",
+          "run_stats_complete": true,
+          "load_mops": 4.26014,
+          "load_avg_latency_us": 11.6065,
+          "run_mops": 0.0373434,
+          "run_avg_latency_us": 1568.43,
+          "scan_metrics_status": "complete"
+        },
+        "3": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T12:12:00+0800",
+          "run_stats_complete": true,
+          "load_mops": 1.81833,
+          "load_avg_latency_us": 25.4061,
+          "run_mops": 0.0216735,
+          "run_avg_latency_us": 2712.15,
+          "scan_metrics_status": "complete"
+        },
+        "7": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T12:11:59+0800",
+          "run_stats_complete": true,
+          "load_mops": 5.15387,
+          "load_avg_latency_us": 10.4114,
+          "run_mops": 0.0466345,
+          "run_avg_latency_us": 1264.7,
+          "scan_metrics_status": "complete"
+        }
+      },
+      "server_finish_status": {
+        "exit": null,
+        "business_exit": null,
+        "running": true,
+        "worker_running": true,
+        "run_stats": null,
+        "process": {
+          "pid": 4189184,
+          "starttime": "127922945",
+          "exe": "/home/kvgroup/zqy/FlexComp_AE/build/RocksDB/build/Server",
+          "cmdline": [
+            "/home/kvgroup/zqy/FlexComp_AE/build/RocksDB/build/Server",
+            "19843",
+            "160",
+            "0"
+          ]
+        },
+        "listening": true
+      },
+      "cleanup_complete": true,
+      "stats": {
+        "schema_version": 3,
+        "run": "20261217-120911-a4800e40",
+        "case": "01-zipfian-scan-only-t60",
+        "metrics_status": "complete",
+        "scope": "RUN scans on compute nodes only",
+        "expected_nodes": [
+          6,
+          4,
+          3,
+          7
+        ],
+        "expected_scans": 1000000,
+        "nodes": {
+          "6": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 1,
+            "scope": "RUN scans only",
+            "expected_scans": 250000,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 250000,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 4167,
+              "1": 4167,
+              "2": 4167,
+              "3": 4167,
+              "4": 4167,
+              "5": 4167,
+              "6": 4167,
+              "7": 4167,
+              "8": 4167,
+              "9": 4167,
+              "10": 4167,
+              "11": 4167,
+              "12": 4167,
+              "13": 4167,
+              "14": 4167,
+              "15": 4167,
+              "16": 4167,
+              "17": 4167,
+              "18": 4167,
+              "19": 4167,
+              "20": 4167,
+              "21": 4167,
+              "22": 4167,
+              "23": 4167,
+              "24": 4167,
+              "25": 4167,
+              "26": 4167,
+              "27": 4167,
+              "28": 4167,
+              "29": 4167,
+              "30": 4167,
+              "31": 4167,
+              "32": 4167,
+              "33": 4167,
+              "34": 4167,
+              "35": 4167,
+              "36": 4167,
+              "37": 4167,
+              "38": 4167,
+              "39": 4167,
+              "40": 4166,
+              "41": 4166,
+              "42": 4166,
+              "43": 4166,
+              "44": 4166,
+              "45": 4166,
+              "46": 4166,
+              "47": 4166,
+              "48": 4166,
+              "49": 4166,
+              "50": 4166,
+              "51": 4166,
+              "52": 4166,
+              "53": 4166,
+              "54": 4166,
+              "55": 4166,
+              "56": 4166,
+              "57": 4166,
+              "58": 4166,
+              "59": 4166
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 4167,
+                "valid_rows": 4167
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 12622333,
+              "returned_entries": 12622333,
+              "rdma_read_ops": 3508532,
+              "rdma_read_bytes": 13704530398,
+              "rdma_read_completed_ops": 3508532,
+              "rdma_read_completed_bytes": 13704530398,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 3508268,
+              "value_rdma_read_bytes": 12936550880,
+              "value_rdma_read_completed_ops": 3508268,
+              "value_rdma_read_completed_bytes": 12936550880,
+              "table_open_rdma_read_ops": 264,
+              "table_open_rdma_read_bytes": 767979518,
+              "table_open_rdma_read_completed_ops": 264,
+              "table_open_rdma_read_completed_bytes": 767979518,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1993741,
+              "sum_logical_runs": 2306818,
+              "sum_root_child_count": 2556818,
+              "sum_sst_child_count": 2306818,
+              "sum_effective_child_count": 2541700,
+              "sum_effective_sst_child_count": 2296724,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 96,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 36,
+              "scan_read_bytes_max": 7168509
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 1,
+              "workers": 60,
+              "scans_started": 250000,
+              "scans_completed": 250000,
+              "rows_written": 250000,
+              "rdma_read_ops": 3508532,
+              "rdma_read_bytes": 13704530398,
+              "rdma_read_completed_ops": 3508532,
+              "rdma_read_completed_bytes": 13704530398,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 96,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 3508268,
+              "value_rdma_read_bytes": 12936550880,
+              "value_rdma_read_completed_ops": 3508268,
+              "value_rdma_read_completed_bytes": 12936550880,
+              "table_open_rdma_read_ops": 264,
+              "table_open_rdma_read_bytes": 767979518,
+              "table_open_rdma_read_completed_ops": 264,
+              "table_open_rdma_read_completed_bytes": 767979518,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1993741,
+              "sum_logical_runs": 2306818,
+              "sum_root_child_count": 2556818,
+              "sum_sst_child_count": 2306818,
+              "sum_effective_child_count": 2541700,
+              "sum_effective_sst_child_count": 2296724,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000
+            },
+            "totals": {
+              "requested_entries": 12622333,
+              "returned_entries": 12622333,
+              "rdma_read_ops": 3508532,
+              "rdma_read_bytes": 13704530398,
+              "rdma_read_completed_ops": 3508532,
+              "rdma_read_completed_bytes": 13704530398,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 3508268,
+              "value_rdma_read_bytes": 12936550880,
+              "value_rdma_read_completed_ops": 3508268,
+              "value_rdma_read_completed_bytes": 12936550880,
+              "table_open_rdma_read_ops": 264,
+              "table_open_rdma_read_bytes": 767979518,
+              "table_open_rdma_read_completed_ops": 264,
+              "table_open_rdma_read_completed_bytes": 767979518,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1993741,
+              "sum_logical_runs": 2306818,
+              "sum_root_child_count": 2556818,
+              "sum_sst_child_count": 2306818,
+              "sum_effective_child_count": 2541700,
+              "sum_effective_sst_child_count": 2296724,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 96,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 36,
+              "scan_read_bytes_max": 7168509
+            },
+            "derived": {
+              "rdma_reads_per_scan": 14.034128,
+              "rdma_read_bytes_per_scan": 54818.121592,
+              "rdma_bytes_per_read": 3906.058259693798,
+              "zero_read_scan_ratio": 0.000384,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "next": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "value": {
+                  "ops_per_scan": 14.033072,
+                  "bytes_per_scan": 51746.20352,
+                  "completed_ops_per_scan": 14.033072,
+                  "completed_bytes_per_scan": 51746.20352
+                },
+                "table_open": {
+                  "ops_per_scan": 0.001056,
+                  "bytes_per_scan": 3071.918072,
+                  "completed_ops_per_scan": 0.001056,
+                  "completed_bytes_per_scan": 3071.918072
+                },
+                "other": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": 7.974964,
+                "logical_runs": 9.227272,
+                "root_child_count": 10.227272,
+                "sst_child_count": 9.227272,
+                "effective_child_count": 10.1668,
+                "effective_sst_child_count": 9.186896
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/RocksDB/runtime/20261217-120911-a4800e40/01-zipfian-scan-only-t60/scan-rdma.csv"
+          },
+          "4": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 3,
+            "scope": "RUN scans only",
+            "expected_scans": 250000,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 250000,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 4167,
+              "1": 4167,
+              "2": 4167,
+              "3": 4167,
+              "4": 4167,
+              "5": 4167,
+              "6": 4167,
+              "7": 4167,
+              "8": 4167,
+              "9": 4167,
+              "10": 4167,
+              "11": 4167,
+              "12": 4167,
+              "13": 4167,
+              "14": 4167,
+              "15": 4167,
+              "16": 4167,
+              "17": 4167,
+              "18": 4167,
+              "19": 4167,
+              "20": 4167,
+              "21": 4167,
+              "22": 4167,
+              "23": 4167,
+              "24": 4167,
+              "25": 4167,
+              "26": 4167,
+              "27": 4167,
+              "28": 4167,
+              "29": 4167,
+              "30": 4167,
+              "31": 4167,
+              "32": 4167,
+              "33": 4167,
+              "34": 4167,
+              "35": 4167,
+              "36": 4167,
+              "37": 4167,
+              "38": 4167,
+              "39": 4167,
+              "40": 4166,
+              "41": 4166,
+              "42": 4166,
+              "43": 4166,
+              "44": 4166,
+              "45": 4166,
+              "46": 4166,
+              "47": 4166,
+              "48": 4166,
+              "49": 4166,
+              "50": 4166,
+              "51": 4166,
+              "52": 4166,
+              "53": 4166,
+              "54": 4166,
+              "55": 4166,
+              "56": 4166,
+              "57": 4166,
+              "58": 4166,
+              "59": 4166
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 4167,
+                "valid_rows": 4167
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 12611190,
+              "returned_entries": 12611094,
+              "rdma_read_ops": 3331540,
+              "rdma_read_bytes": 13182612393,
+              "rdma_read_completed_ops": 3331540,
+              "rdma_read_completed_bytes": 13182612393,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 3331288,
+              "value_rdma_read_bytes": 12473989440,
+              "value_rdma_read_completed_ops": 3331288,
+              "value_rdma_read_completed_bytes": 12473989440,
+              "table_open_rdma_read_ops": 252,
+              "table_open_rdma_read_bytes": 708622953,
+              "table_open_rdma_read_completed_ops": 252,
+              "table_open_rdma_read_completed_bytes": 708622953,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1840228,
+              "sum_logical_runs": 2180561,
+              "sum_root_child_count": 2430561,
+              "sum_sst_child_count": 2180561,
+              "sum_effective_child_count": 2402380,
+              "sum_effective_sst_child_count": 2166735,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 68,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 37,
+              "scan_read_bytes_max": 7115269
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 3,
+              "workers": 60,
+              "scans_started": 250000,
+              "scans_completed": 250000,
+              "rows_written": 250000,
+              "rdma_read_ops": 3331540,
+              "rdma_read_bytes": 13182612393,
+              "rdma_read_completed_ops": 3331540,
+              "rdma_read_completed_bytes": 13182612393,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 68,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 3331288,
+              "value_rdma_read_bytes": 12473989440,
+              "value_rdma_read_completed_ops": 3331288,
+              "value_rdma_read_completed_bytes": 12473989440,
+              "table_open_rdma_read_ops": 252,
+              "table_open_rdma_read_bytes": 708622953,
+              "table_open_rdma_read_completed_ops": 252,
+              "table_open_rdma_read_completed_bytes": 708622953,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1840228,
+              "sum_logical_runs": 2180561,
+              "sum_root_child_count": 2430561,
+              "sum_sst_child_count": 2180561,
+              "sum_effective_child_count": 2402380,
+              "sum_effective_sst_child_count": 2166735,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000
+            },
+            "totals": {
+              "requested_entries": 12611190,
+              "returned_entries": 12611094,
+              "rdma_read_ops": 3331540,
+              "rdma_read_bytes": 13182612393,
+              "rdma_read_completed_ops": 3331540,
+              "rdma_read_completed_bytes": 13182612393,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 3331288,
+              "value_rdma_read_bytes": 12473989440,
+              "value_rdma_read_completed_ops": 3331288,
+              "value_rdma_read_completed_bytes": 12473989440,
+              "table_open_rdma_read_ops": 252,
+              "table_open_rdma_read_bytes": 708622953,
+              "table_open_rdma_read_completed_ops": 252,
+              "table_open_rdma_read_completed_bytes": 708622953,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1840228,
+              "sum_logical_runs": 2180561,
+              "sum_root_child_count": 2430561,
+              "sum_sst_child_count": 2180561,
+              "sum_effective_child_count": 2402380,
+              "sum_effective_sst_child_count": 2166735,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 68,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 37,
+              "scan_read_bytes_max": 7115269
+            },
+            "derived": {
+              "rdma_reads_per_scan": 13.32616,
+              "rdma_read_bytes_per_scan": 52730.449572,
+              "rdma_bytes_per_read": 3956.9125368448226,
+              "zero_read_scan_ratio": 0.000272,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "next": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "value": {
+                  "ops_per_scan": 13.325152,
+                  "bytes_per_scan": 49895.95776,
+                  "completed_ops_per_scan": 13.325152,
+                  "completed_bytes_per_scan": 49895.95776
+                },
+                "table_open": {
+                  "ops_per_scan": 0.001008,
+                  "bytes_per_scan": 2834.491812,
+                  "completed_ops_per_scan": 0.001008,
+                  "completed_bytes_per_scan": 2834.491812
+                },
+                "other": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": 7.360912,
+                "logical_runs": 8.722244,
+                "root_child_count": 9.722244,
+                "sst_child_count": 8.722244,
+                "effective_child_count": 9.60952,
+                "effective_sst_child_count": 8.66694
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/RocksDB/runtime/20261217-120911-a4800e40/01-zipfian-scan-only-t60/scan-rdma.csv"
+          },
+          "3": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 5,
+            "scope": "RUN scans only",
+            "expected_scans": 250000,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 250000,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 4167,
+              "1": 4167,
+              "2": 4167,
+              "3": 4167,
+              "4": 4167,
+              "5": 4167,
+              "6": 4167,
+              "7": 4167,
+              "8": 4167,
+              "9": 4167,
+              "10": 4167,
+              "11": 4167,
+              "12": 4167,
+              "13": 4167,
+              "14": 4167,
+              "15": 4167,
+              "16": 4167,
+              "17": 4167,
+              "18": 4167,
+              "19": 4167,
+              "20": 4167,
+              "21": 4167,
+              "22": 4167,
+              "23": 4167,
+              "24": 4167,
+              "25": 4167,
+              "26": 4167,
+              "27": 4167,
+              "28": 4167,
+              "29": 4167,
+              "30": 4167,
+              "31": 4167,
+              "32": 4167,
+              "33": 4167,
+              "34": 4167,
+              "35": 4167,
+              "36": 4167,
+              "37": 4167,
+              "38": 4167,
+              "39": 4167,
+              "40": 4166,
+              "41": 4166,
+              "42": 4166,
+              "43": 4166,
+              "44": 4166,
+              "45": 4166,
+              "46": 4166,
+              "47": 4166,
+              "48": 4166,
+              "49": 4166,
+              "50": 4166,
+              "51": 4166,
+              "52": 4166,
+              "53": 4166,
+              "54": 4166,
+              "55": 4166,
+              "56": 4166,
+              "57": 4166,
+              "58": 4166,
+              "59": 4166
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 4167,
+                "valid_rows": 4167
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 12623701,
+              "returned_entries": 12623579,
+              "rdma_read_ops": 4802472,
+              "rdma_read_bytes": 17440202564,
+              "rdma_read_completed_ops": 4802472,
+              "rdma_read_completed_bytes": 17440202564,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 4802116,
+              "value_rdma_read_bytes": 16367468040,
+              "value_rdma_read_completed_ops": 4802116,
+              "value_rdma_read_completed_bytes": 16367468040,
+              "table_open_rdma_read_ops": 356,
+              "table_open_rdma_read_bytes": 1072734524,
+              "table_open_rdma_read_completed_ops": 356,
+              "table_open_rdma_read_completed_bytes": 1072734524,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 3021429,
+              "sum_logical_runs": 3298747,
+              "sum_root_child_count": 4037822,
+              "sum_sst_child_count": 3298747,
+              "sum_effective_child_count": 4019720,
+              "sum_effective_sst_child_count": 3293311,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 537,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 40,
+              "scan_read_bytes_max": 7191389
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 5,
+              "workers": 60,
+              "scans_started": 250000,
+              "scans_completed": 250000,
+              "rows_written": 250000,
+              "rdma_read_ops": 4802472,
+              "rdma_read_bytes": 17440202564,
+              "rdma_read_completed_ops": 4802472,
+              "rdma_read_completed_bytes": 17440202564,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 537,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 4802116,
+              "value_rdma_read_bytes": 16367468040,
+              "value_rdma_read_completed_ops": 4802116,
+              "value_rdma_read_completed_bytes": 16367468040,
+              "table_open_rdma_read_ops": 356,
+              "table_open_rdma_read_bytes": 1072734524,
+              "table_open_rdma_read_completed_ops": 356,
+              "table_open_rdma_read_completed_bytes": 1072734524,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 3021429,
+              "sum_logical_runs": 3298747,
+              "sum_root_child_count": 4037822,
+              "sum_sst_child_count": 3298747,
+              "sum_effective_child_count": 4019720,
+              "sum_effective_sst_child_count": 3293311,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000
+            },
+            "totals": {
+              "requested_entries": 12623701,
+              "returned_entries": 12623579,
+              "rdma_read_ops": 4802472,
+              "rdma_read_bytes": 17440202564,
+              "rdma_read_completed_ops": 4802472,
+              "rdma_read_completed_bytes": 17440202564,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 4802116,
+              "value_rdma_read_bytes": 16367468040,
+              "value_rdma_read_completed_ops": 4802116,
+              "value_rdma_read_completed_bytes": 16367468040,
+              "table_open_rdma_read_ops": 356,
+              "table_open_rdma_read_bytes": 1072734524,
+              "table_open_rdma_read_completed_ops": 356,
+              "table_open_rdma_read_completed_bytes": 1072734524,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 3021429,
+              "sum_logical_runs": 3298747,
+              "sum_root_child_count": 4037822,
+              "sum_sst_child_count": 3298747,
+              "sum_effective_child_count": 4019720,
+              "sum_effective_sst_child_count": 3293311,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 537,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 40,
+              "scan_read_bytes_max": 7191389
+            },
+            "derived": {
+              "rdma_reads_per_scan": 19.209888,
+              "rdma_read_bytes_per_scan": 69760.810256,
+              "rdma_bytes_per_read": 3631.5053089325665,
+              "zero_read_scan_ratio": 0.002148,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "next": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "value": {
+                  "ops_per_scan": 19.208464,
+                  "bytes_per_scan": 65469.87216,
+                  "completed_ops_per_scan": 19.208464,
+                  "completed_bytes_per_scan": 65469.87216
+                },
+                "table_open": {
+                  "ops_per_scan": 0.001424,
+                  "bytes_per_scan": 4290.938096,
+                  "completed_ops_per_scan": 0.001424,
+                  "completed_bytes_per_scan": 4290.938096
+                },
+                "other": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": 12.085716,
+                "logical_runs": 13.194988,
+                "root_child_count": 16.151288,
+                "sst_child_count": 13.194988,
+                "effective_child_count": 16.07888,
+                "effective_sst_child_count": 13.173244
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/RocksDB/runtime/20261217-120911-a4800e40/01-zipfian-scan-only-t60/scan-rdma.csv"
+          },
+          "7": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 7,
+            "scope": "RUN scans only",
+            "expected_scans": 250000,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 250000,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 4167,
+              "1": 4167,
+              "2": 4167,
+              "3": 4167,
+              "4": 4167,
+              "5": 4167,
+              "6": 4167,
+              "7": 4167,
+              "8": 4167,
+              "9": 4167,
+              "10": 4167,
+              "11": 4167,
+              "12": 4167,
+              "13": 4167,
+              "14": 4167,
+              "15": 4167,
+              "16": 4167,
+              "17": 4167,
+              "18": 4167,
+              "19": 4167,
+              "20": 4167,
+              "21": 4167,
+              "22": 4167,
+              "23": 4167,
+              "24": 4167,
+              "25": 4167,
+              "26": 4167,
+              "27": 4167,
+              "28": 4167,
+              "29": 4167,
+              "30": 4167,
+              "31": 4167,
+              "32": 4167,
+              "33": 4167,
+              "34": 4167,
+              "35": 4167,
+              "36": 4167,
+              "37": 4167,
+              "38": 4167,
+              "39": 4167,
+              "40": 4166,
+              "41": 4166,
+              "42": 4166,
+              "43": 4166,
+              "44": 4166,
+              "45": 4166,
+              "46": 4166,
+              "47": 4166,
+              "48": 4166,
+              "49": 4166,
+              "50": 4166,
+              "51": 4166,
+              "52": 4166,
+              "53": 4166,
+              "54": 4166,
+              "55": 4166,
+              "56": 4166,
+              "57": 4166,
+              "58": 4166,
+              "59": 4166
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 4166,
+                "valid_rows": 4166
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 4167,
+                "valid_rows": 4167
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 4167,
+                "valid_rows": 4167
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 12625853,
+              "returned_entries": 12625723,
+              "rdma_read_ops": 2603858,
+              "rdma_read_bytes": 11048319555,
+              "rdma_read_completed_ops": 2603858,
+              "rdma_read_completed_bytes": 11048319555,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 2603648,
+              "value_rdma_read_bytes": 10400438400,
+              "value_rdma_read_completed_ops": 2603648,
+              "value_rdma_read_completed_bytes": 10400438400,
+              "table_open_rdma_read_ops": 210,
+              "table_open_rdma_read_bytes": 647881155,
+              "table_open_rdma_read_completed_ops": 210,
+              "table_open_rdma_read_completed_bytes": 647881155,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1206997,
+              "sum_logical_runs": 1615016,
+              "sum_root_child_count": 1865016,
+              "sum_sst_child_count": 1615016,
+              "sum_effective_child_count": 1837796,
+              "sum_effective_sst_child_count": 1587799,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 81,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 31,
+              "scan_read_bytes_max": 7153549
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 7,
+              "workers": 60,
+              "scans_started": 250000,
+              "scans_completed": 250000,
+              "rows_written": 250000,
+              "rdma_read_ops": 2603858,
+              "rdma_read_bytes": 11048319555,
+              "rdma_read_completed_ops": 2603858,
+              "rdma_read_completed_bytes": 11048319555,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 81,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 2603648,
+              "value_rdma_read_bytes": 10400438400,
+              "value_rdma_read_completed_ops": 2603648,
+              "value_rdma_read_completed_bytes": 10400438400,
+              "table_open_rdma_read_ops": 210,
+              "table_open_rdma_read_bytes": 647881155,
+              "table_open_rdma_read_completed_ops": 210,
+              "table_open_rdma_read_completed_bytes": 647881155,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1206997,
+              "sum_logical_runs": 1615016,
+              "sum_root_child_count": 1865016,
+              "sum_sst_child_count": 1615016,
+              "sum_effective_child_count": 1837796,
+              "sum_effective_sst_child_count": 1587799,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000
+            },
+            "totals": {
+              "requested_entries": 12625853,
+              "returned_entries": 12625723,
+              "rdma_read_ops": 2603858,
+              "rdma_read_bytes": 11048319555,
+              "rdma_read_completed_ops": 2603858,
+              "rdma_read_completed_bytes": 11048319555,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 2603648,
+              "value_rdma_read_bytes": 10400438400,
+              "value_rdma_read_completed_ops": 2603648,
+              "value_rdma_read_completed_bytes": 10400438400,
+              "table_open_rdma_read_ops": 210,
+              "table_open_rdma_read_bytes": 647881155,
+              "table_open_rdma_read_completed_ops": 210,
+              "table_open_rdma_read_completed_bytes": 647881155,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 1206997,
+              "sum_logical_runs": 1615016,
+              "sum_root_child_count": 1865016,
+              "sum_sst_child_count": 1615016,
+              "sum_effective_child_count": 1837796,
+              "sum_effective_sst_child_count": 1587799,
+              "layout_samples": 250000,
+              "seek_child_samples": 250000,
+              "scans": 250000,
+              "successful_scans": 250000,
+              "failed_scans": 0,
+              "zero_read_scans": 81,
+              "rdma_read_min_bytes": 440,
+              "scan_read_ops_min": 0,
+              "scan_read_bytes_min": 0,
+              "rdma_read_max_bytes": 6858603,
+              "scan_read_ops_max": 31,
+              "scan_read_bytes_max": 7153549
+            },
+            "derived": {
+              "rdma_reads_per_scan": 10.415432,
+              "rdma_read_bytes_per_scan": 44193.27822,
+              "rdma_bytes_per_read": 4243.057630254799,
+              "zero_read_scan_ratio": 0.000324,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "next": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                },
+                "value": {
+                  "ops_per_scan": 10.414592,
+                  "bytes_per_scan": 41601.7536,
+                  "completed_ops_per_scan": 10.414592,
+                  "completed_bytes_per_scan": 41601.7536
+                },
+                "table_open": {
+                  "ops_per_scan": 0.00084,
+                  "bytes_per_scan": 2591.52462,
+                  "completed_ops_per_scan": 0.00084,
+                  "completed_bytes_per_scan": 2591.52462
+                },
+                "other": {
+                  "ops_per_scan": 0.0,
+                  "bytes_per_scan": 0.0,
+                  "completed_ops_per_scan": 0.0,
+                  "completed_bytes_per_scan": 0.0
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": 4.827988,
+                "logical_runs": 6.460064,
+                "root_child_count": 7.460064,
+                "sst_child_count": 6.460064,
+                "effective_child_count": 7.351184,
+                "effective_sst_child_count": 6.351196
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/RocksDB/runtime/20261217-120911-a4800e40/01-zipfian-scan-only-t60/scan-rdma.csv"
+          }
+        },
+        "problems": [],
+        "totals": {
+          "requested_entries": 50483077,
+          "returned_entries": 50482729,
+          "rdma_read_ops": 14246402,
+          "rdma_read_bytes": 55375664910,
+          "rdma_read_completed_ops": 14246402,
+          "rdma_read_completed_bytes": 55375664910,
+          "rdma_read_unpolled_ops": 0,
+          "rdma_read_errors": 0,
+          "seek_rdma_read_ops": 0,
+          "seek_rdma_read_bytes": 0,
+          "seek_rdma_read_completed_ops": 0,
+          "seek_rdma_read_completed_bytes": 0,
+          "next_rdma_read_ops": 0,
+          "next_rdma_read_bytes": 0,
+          "next_rdma_read_completed_ops": 0,
+          "next_rdma_read_completed_bytes": 0,
+          "value_rdma_read_ops": 14245320,
+          "value_rdma_read_bytes": 52178446760,
+          "value_rdma_read_completed_ops": 14245320,
+          "value_rdma_read_completed_bytes": 52178446760,
+          "table_open_rdma_read_ops": 1082,
+          "table_open_rdma_read_bytes": 3197218150,
+          "table_open_rdma_read_completed_ops": 1082,
+          "table_open_rdma_read_completed_bytes": 3197218150,
+          "other_rdma_read_ops": 0,
+          "other_rdma_read_bytes": 0,
+          "other_rdma_read_completed_ops": 0,
+          "other_rdma_read_completed_bytes": 0,
+          "sum_l0_files": 8062395,
+          "sum_logical_runs": 9401142,
+          "sum_root_child_count": 10890217,
+          "sum_sst_child_count": 9401142,
+          "sum_effective_child_count": 10801596,
+          "sum_effective_sst_child_count": 9344569,
+          "layout_samples": 1000000,
+          "seek_child_samples": 1000000,
+          "scans": 1000000,
+          "successful_scans": 1000000,
+          "failed_scans": 0,
+          "zero_read_scans": 782,
+          "rdma_read_min_bytes": 440,
+          "scan_read_ops_min": 0,
+          "scan_read_bytes_min": 0,
+          "rdma_read_max_bytes": 6858603,
+          "scan_read_ops_max": 40,
+          "scan_read_bytes_max": 7191389
+        },
+        "observed_totals": {
+          "requested_entries": 50483077,
+          "returned_entries": 50482729,
+          "rdma_read_ops": 14246402,
+          "rdma_read_bytes": 55375664910,
+          "rdma_read_completed_ops": 14246402,
+          "rdma_read_completed_bytes": 55375664910,
+          "rdma_read_unpolled_ops": 0,
+          "rdma_read_errors": 0,
+          "seek_rdma_read_ops": 0,
+          "seek_rdma_read_bytes": 0,
+          "seek_rdma_read_completed_ops": 0,
+          "seek_rdma_read_completed_bytes": 0,
+          "next_rdma_read_ops": 0,
+          "next_rdma_read_bytes": 0,
+          "next_rdma_read_completed_ops": 0,
+          "next_rdma_read_completed_bytes": 0,
+          "value_rdma_read_ops": 14245320,
+          "value_rdma_read_bytes": 52178446760,
+          "value_rdma_read_completed_ops": 14245320,
+          "value_rdma_read_completed_bytes": 52178446760,
+          "table_open_rdma_read_ops": 1082,
+          "table_open_rdma_read_bytes": 3197218150,
+          "table_open_rdma_read_completed_ops": 1082,
+          "table_open_rdma_read_completed_bytes": 3197218150,
+          "other_rdma_read_ops": 0,
+          "other_rdma_read_bytes": 0,
+          "other_rdma_read_completed_ops": 0,
+          "other_rdma_read_completed_bytes": 0,
+          "sum_l0_files": 8062395,
+          "sum_logical_runs": 9401142,
+          "sum_root_child_count": 10890217,
+          "sum_sst_child_count": 9401142,
+          "sum_effective_child_count": 10801596,
+          "sum_effective_sst_child_count": 9344569,
+          "layout_samples": 1000000,
+          "seek_child_samples": 1000000,
+          "scans": 1000000,
+          "successful_scans": 1000000,
+          "failed_scans": 0,
+          "zero_read_scans": 782,
+          "rdma_read_min_bytes": 440,
+          "scan_read_ops_min": 0,
+          "scan_read_bytes_min": 0,
+          "rdma_read_max_bytes": 6858603,
+          "scan_read_ops_max": 40,
+          "scan_read_bytes_max": 7191389
+        },
+        "derived": {
+          "rdma_reads_per_scan": 14.246402,
+          "rdma_read_bytes_per_scan": 55375.66491,
+          "rdma_bytes_per_read": 3886.993004268727,
+          "zero_read_scan_ratio": 0.000782,
+          "phases": {
+            "seek": {
+              "ops_per_scan": 0.0,
+              "bytes_per_scan": 0.0,
+              "completed_ops_per_scan": 0.0,
+              "completed_bytes_per_scan": 0.0
+            },
+            "next": {
+              "ops_per_scan": 0.0,
+              "bytes_per_scan": 0.0,
+              "completed_ops_per_scan": 0.0,
+              "completed_bytes_per_scan": 0.0
+            },
+            "value": {
+              "ops_per_scan": 14.24532,
+              "bytes_per_scan": 52178.44676,
+              "completed_ops_per_scan": 14.24532,
+              "completed_bytes_per_scan": 52178.44676
+            },
+            "table_open": {
+              "ops_per_scan": 0.001082,
+              "bytes_per_scan": 3197.21815,
+              "completed_ops_per_scan": 0.001082,
+              "completed_bytes_per_scan": 3197.21815
+            },
+            "other": {
+              "ops_per_scan": 0.0,
+              "bytes_per_scan": 0.0,
+              "completed_ops_per_scan": 0.0,
+              "completed_bytes_per_scan": 0.0
+            }
+          },
+          "layout_means_per_scan": {
+            "l0_files": 8.062395,
+            "logical_runs": 9.401142,
+            "root_child_count": 10.890217,
+            "sst_child_count": 9.401142,
+            "effective_child_count": 10.801596,
+            "effective_sst_child_count": 9.344569
+          }
+        },
+        "consolidation_metrics": {
+          "status": "disabled"
+        }
+      }
+    }
+  ],
+  "cleanup_complete": true
+}

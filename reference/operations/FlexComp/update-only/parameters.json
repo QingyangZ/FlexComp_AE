@@ -1,0 +1,75 @@
+{
+  "threads": [
+    60
+  ],
+  "workloads": [
+    "update-only"
+  ],
+  "distributions": [
+    "zipfian"
+  ],
+  "preload": 100000000,
+  "transactions": 100000000,
+  "transactions_by_workload": {
+    "update-only": 100000000
+  },
+  "run_seconds": 0,
+  "update_rate_per_cn": 0,
+  "stop_after_run_stats": true,
+  "disable_throughput_log": true,
+  "release_after_run_stats": true,
+  "gc_high_water_gib": 18,
+  "gc_low_water_gib": 15,
+  "gc_working_budget_gib": 64,
+  "gc_budget_scope": "per_CN_admission_ceiling_shared_MN",
+  "verify_gc_reads": false,
+  "post_run_seconds": 0,
+  "value_size": 400,
+  "scan_schema_version": 3,
+  "scan_length_min": 1,
+  "scan_length_max": 100,
+  "scan_length_distribution": "uniform",
+  "get_warmup_operations": 0,
+  "scan_iterator": "RA_lazy_value_contiguous_batch",
+  "scan_batch_max_entries": 16,
+  "scan_batch_max_bytes": 65536,
+  "scan_batch_trigger": "value_after_next_of_consumed_value",
+  "scan_batch_boundary": "same_file_same_remote_mr",
+  "run_condition": "immediately_after_load_barrier",
+  "coros": 4,
+  "memory": 160,
+  "cpus": "0",
+  "timeout": 86400,
+  "memory_node": 2,
+  "compute_nodes": [
+    [
+      6,
+      1
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      7,
+      7
+    ]
+  ],
+  "connection_config": [
+    [
+      "10.0.0.66",
+      "10.0.0.64",
+      "10.0.0.63",
+      "10.0.0.67"
+    ],
+    [
+      "10.0.0.62"
+    ]
+  ],
+  "log_consolidation": true,
+  "near_data_compaction": 1
+}

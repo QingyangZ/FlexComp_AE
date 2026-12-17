@@ -1,0 +1,142 @@
+{
+  "operation_cases": [
+    {
+      "system": "RocksDB",
+      "workload": "insert-only",
+      "run": "20261217-124859-007db4fe",
+      "run_ops": 80000000,
+      "success": true
+    },
+    {
+      "system": "RocksDB",
+      "workload": "update-only",
+      "run": "20261217-112930-0b6e5b8b",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "RocksDB",
+      "workload": "read-only",
+      "run": "20261217-115033-3832d67e",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "RocksDB",
+      "workload": "scan-only",
+      "run": "20261217-120911-a4800e40",
+      "run_ops": 1000000,
+      "success": true
+    },
+    {
+      "system": "dLSM",
+      "workload": "insert-only",
+      "run": "20261217-125318-3be5069e",
+      "run_ops": 80000000,
+      "success": true
+    },
+    {
+      "system": "dLSM",
+      "workload": "update-only",
+      "run": "20261217-113404-d9a0f3e9",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "dLSM",
+      "workload": "read-only",
+      "run": "20261217-115458-e3b7b1b8",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "dLSM",
+      "workload": "scan-only",
+      "run": "20261217-121337-e0384316",
+      "run_ops": 1000000,
+      "success": true
+    },
+    {
+      "system": "CaaSLSM",
+      "workload": "insert-only",
+      "run": "20261217-125730-6defafa2",
+      "run_ops": 80000000,
+      "success": true
+    },
+    {
+      "system": "CaaSLSM",
+      "workload": "update-only",
+      "run": "20261217-114155-64f916b1",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "CaaSLSM",
+      "workload": "read-only",
+      "run": "20261217-120028-f24e5876",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "CaaSLSM",
+      "workload": "scan-only",
+      "run": "20261217-121801-d0bdbea4",
+      "run_ops": 1000000,
+      "success": true
+    },
+    {
+      "system": "FlexComp",
+      "workload": "insert-only",
+      "run": "20261217-130149-c4d4da00",
+      "run_ops": 80000000,
+      "success": true
+    },
+    {
+      "system": "FlexComp",
+      "workload": "update-only",
+      "run": "20261217-114623-7b91e95f",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "FlexComp",
+      "workload": "read-only",
+      "run": "20261217-120449-437b3707",
+      "run_ops": 100000000,
+      "success": true
+    },
+    {
+      "system": "FlexComp",
+      "workload": "scan-only",
+      "run": "20261217-122223-8530e45d",
+      "run_ops": 1000000,
+      "success": true
+    }
+  ],
+  "continuous_runs": {
+    "RocksDB": {
+      "run": "20261216-123015-de54436d",
+      "success": true,
+      "error": null,
+      "samples": 1800
+    },
+    "dLSM": {
+      "run": "20261216-130626-8efcb445",
+      "success": false,
+      "error": "01-zipfian-update-only-t5: successful CN business-exit evidence arrived after the 5-second limit",
+      "samples": 1800
+    },
+    "CaaSLSM": {
+      "run": "20261216-134252-fe2c69c8",
+      "success": true,
+      "error": null,
+      "samples": 1800
+    },
+    "FlexComp": {
+      "run": "20261216-112330-e43ca85b",
+      "success": true,
+      "error": null,
+      "samples": 1800
+    }
+  }
+}

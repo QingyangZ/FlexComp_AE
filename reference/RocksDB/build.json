@@ -1,0 +1,10 @@
+{
+  "source": "/home/kvgroup/zqy/FlexComp_AE/baselines",
+  "near_data_compaction": 0,
+  "revision": null,
+  "working_tree": null,
+  "binary_sha256": {
+    "Server": "18420c28deddba64b1ffca027da1b4632ec7b5d397bd4976790eada8852d7b00",
+    "ycsbc": "0a63066f8ada86c866ad2bcf5a1a4a3e095149c0bd52ee1784b0b025ace5a1ca"
+  }
+}

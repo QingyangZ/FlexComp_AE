@@ -1,0 +1,2779 @@
+{
+  "run": "20261217-114155-64f916b1",
+  "success": true,
+  "cases": [
+    {
+      "case": "01-zipfian-update-only-t60",
+      "success": true,
+      "clients": {
+        "6": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T11:45:06+0800",
+          "run_stats_complete": true,
+          "load_mops": 3.52101,
+          "load_avg_latency_us": 15.67,
+          "run_mops": 2.34807,
+          "run_avg_latency_us": 24.9928,
+          "scan_metrics_status": "complete"
+        },
+        "4": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T11:45:06+0800",
+          "run_stats_complete": true,
+          "load_mops": 3.12836,
+          "load_avg_latency_us": 17.5381,
+          "run_mops": 1.5775,
+          "run_avg_latency_us": 33.4359,
+          "scan_metrics_status": "complete"
+        },
+        "3": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T11:45:07+0800",
+          "run_stats_complete": true,
+          "load_mops": 1.7278,
+          "load_avg_latency_us": 33.5008,
+          "run_mops": 1.09341,
+          "run_avg_latency_us": 54.2386,
+          "scan_metrics_status": "complete"
+        },
+        "7": {
+          "returncode": 0,
+          "success": true,
+          "role": "client",
+          "metrics_status": "disabled",
+          "consolidation_metrics": {
+            "status": "disabled"
+          },
+          "stopped": false,
+          "wait_completed": true,
+          "success_marker": true,
+          "finished_at": "2026-12-17T11:45:05+0800",
+          "run_stats_complete": true,
+          "load_mops": 2.71127,
+          "load_avg_latency_us": 16.7873,
+          "run_mops": 1.6729,
+          "run_avg_latency_us": 35.3214,
+          "scan_metrics_status": "complete"
+        }
+      },
+      "server_finish_status": {
+        "exit": null,
+        "business_exit": null,
+        "running": false,
+        "worker_running": true,
+        "run_stats": null,
+        "process": {
+          "pid": 4145575,
+          "starttime": "127759407",
+          "exe": "/home/kvgroup/zqy/FlexComp_AE/build/CaaSLSM/build/Server",
+          "cmdline": [
+            "/home/kvgroup/zqy/FlexComp_AE/build/CaaSLSM/build/Server",
+            "19843",
+            "160",
+            "0"
+          ]
+        },
+        "listening": true
+      },
+      "cleanup_complete": true,
+      "stats": {
+        "schema_version": 3,
+        "run": "20261217-114155-64f916b1",
+        "case": "01-zipfian-update-only-t60",
+        "metrics_status": "complete",
+        "scope": "RUN scans on compute nodes only",
+        "expected_nodes": [
+          6,
+          4,
+          3,
+          7
+        ],
+        "expected_scans": null,
+        "nodes": {
+          "6": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 1,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0,
+              "21": 0,
+              "22": 0,
+              "23": 0,
+              "24": 0,
+              "25": 0,
+              "26": 0,
+              "27": 0,
+              "28": 0,
+              "29": 0,
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0,
+              "46": 0,
+              "47": 0,
+              "48": 0,
+              "49": 0,
+              "50": 0,
+              "51": 0,
+              "52": 0,
+              "53": 0,
+              "54": 0,
+              "55": 0,
+              "56": 0,
+              "57": 0,
+              "58": 0,
+              "59": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 0,
+                "valid_rows": 0
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 1,
+              "workers": 60,
+              "scans_started": 0,
+              "scans_completed": 0,
+              "rows_written": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0
+            },
+            "totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/CaaSLSM/runtime/20261217-114155-64f916b1/01-zipfian-update-only-t60/scan-rdma.csv"
+          },
+          "4": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 3,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0,
+              "21": 0,
+              "22": 0,
+              "23": 0,
+              "24": 0,
+              "25": 0,
+              "26": 0,
+              "27": 0,
+              "28": 0,
+              "29": 0,
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0,
+              "46": 0,
+              "47": 0,
+              "48": 0,
+              "49": 0,
+              "50": 0,
+              "51": 0,
+              "52": 0,
+              "53": 0,
+              "54": 0,
+              "55": 0,
+              "56": 0,
+              "57": 0,
+              "58": 0,
+              "59": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 0,
+                "valid_rows": 0
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 3,
+              "workers": 60,
+              "scans_started": 0,
+              "scans_completed": 0,
+              "rows_written": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0
+            },
+            "totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/CaaSLSM/runtime/20261217-114155-64f916b1/01-zipfian-update-only-t60/scan-rdma.csv"
+          },
+          "3": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 5,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0,
+              "21": 0,
+              "22": 0,
+              "23": 0,
+              "24": 0,
+              "25": 0,
+              "26": 0,
+              "27": 0,
+              "28": 0,
+              "29": 0,
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0,
+              "46": 0,
+              "47": 0,
+              "48": 0,
+              "49": 0,
+              "50": 0,
+              "51": 0,
+              "52": 0,
+              "53": 0,
+              "54": 0,
+              "55": 0,
+              "56": 0,
+              "57": 0,
+              "58": 0,
+              "59": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 0,
+                "valid_rows": 0
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 5,
+              "workers": 60,
+              "scans_started": 0,
+              "scans_completed": 0,
+              "rows_written": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0
+            },
+            "totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/CaaSLSM/runtime/20261217-114155-64f916b1/01-zipfian-update-only-t60/scan-rdma.csv"
+          },
+          "7": {
+            "schema_version": 3,
+            "status": "complete",
+            "node_id": 7,
+            "scope": "RUN scans only",
+            "expected_scans": null,
+            "expected_workers": 60,
+            "process_completed": true,
+            "raw_rows": 0,
+            "invalid_rows": 0,
+            "duplicate_scan_rows": 0,
+            "missing_workers": [],
+            "unexpected_workers": [],
+            "worker_scan_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0,
+              "16": 0,
+              "17": 0,
+              "18": 0,
+              "19": 0,
+              "20": 0,
+              "21": 0,
+              "22": 0,
+              "23": 0,
+              "24": 0,
+              "25": 0,
+              "26": 0,
+              "27": 0,
+              "28": 0,
+              "29": 0,
+              "30": 0,
+              "31": 0,
+              "32": 0,
+              "33": 0,
+              "34": 0,
+              "35": 0,
+              "36": 0,
+              "37": 0,
+              "38": 0,
+              "39": 0,
+              "40": 0,
+              "41": 0,
+              "42": 0,
+              "43": 0,
+              "44": 0,
+              "45": 0,
+              "46": 0,
+              "47": 0,
+              "48": 0,
+              "49": 0,
+              "50": 0,
+              "51": 0,
+              "52": 0,
+              "53": 0,
+              "54": 0,
+              "55": 0,
+              "56": 0,
+              "57": 0,
+              "58": 0,
+              "59": 0
+            },
+            "files": [
+              {
+                "file": "scan-thread-0.csv",
+                "worker_id": 0,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-1.csv",
+                "worker_id": 1,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-10.csv",
+                "worker_id": 10,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-11.csv",
+                "worker_id": 11,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-12.csv",
+                "worker_id": 12,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-13.csv",
+                "worker_id": 13,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-14.csv",
+                "worker_id": 14,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-15.csv",
+                "worker_id": 15,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-16.csv",
+                "worker_id": 16,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-17.csv",
+                "worker_id": 17,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-18.csv",
+                "worker_id": 18,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-19.csv",
+                "worker_id": 19,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-2.csv",
+                "worker_id": 2,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-20.csv",
+                "worker_id": 20,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-21.csv",
+                "worker_id": 21,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-22.csv",
+                "worker_id": 22,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-23.csv",
+                "worker_id": 23,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-24.csv",
+                "worker_id": 24,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-25.csv",
+                "worker_id": 25,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-26.csv",
+                "worker_id": 26,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-27.csv",
+                "worker_id": 27,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-28.csv",
+                "worker_id": 28,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-29.csv",
+                "worker_id": 29,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-3.csv",
+                "worker_id": 3,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-30.csv",
+                "worker_id": 30,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-31.csv",
+                "worker_id": 31,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-32.csv",
+                "worker_id": 32,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-33.csv",
+                "worker_id": 33,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-34.csv",
+                "worker_id": 34,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-35.csv",
+                "worker_id": 35,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-36.csv",
+                "worker_id": 36,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-37.csv",
+                "worker_id": 37,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-38.csv",
+                "worker_id": 38,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-39.csv",
+                "worker_id": 39,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-4.csv",
+                "worker_id": 4,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-40.csv",
+                "worker_id": 40,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-41.csv",
+                "worker_id": 41,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-42.csv",
+                "worker_id": 42,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-43.csv",
+                "worker_id": 43,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-44.csv",
+                "worker_id": 44,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-45.csv",
+                "worker_id": 45,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-46.csv",
+                "worker_id": 46,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-47.csv",
+                "worker_id": 47,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-48.csv",
+                "worker_id": 48,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-49.csv",
+                "worker_id": 49,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-5.csv",
+                "worker_id": 5,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-50.csv",
+                "worker_id": 50,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-51.csv",
+                "worker_id": 51,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-52.csv",
+                "worker_id": 52,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-53.csv",
+                "worker_id": 53,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-54.csv",
+                "worker_id": 54,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-55.csv",
+                "worker_id": 55,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-56.csv",
+                "worker_id": 56,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-57.csv",
+                "worker_id": 57,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-58.csv",
+                "worker_id": 58,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-59.csv",
+                "worker_id": 59,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-6.csv",
+                "worker_id": 6,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-7.csv",
+                "worker_id": 7,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-8.csv",
+                "worker_id": 8,
+                "rows": 0,
+                "valid_rows": 0
+              },
+              {
+                "file": "scan-thread-9.csv",
+                "worker_id": 9,
+                "rows": 0,
+                "valid_rows": 0
+              }
+            ],
+            "problems": [],
+            "observed_totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "producer_summary": {
+              "schema_version": 3,
+              "node_id": 7,
+              "workers": 60,
+              "scans_started": 0,
+              "scans_completed": 0,
+              "rows_written": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "log_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0
+            },
+            "totals": {
+              "requested_entries": 0,
+              "returned_entries": 0,
+              "rdma_read_ops": 0,
+              "rdma_read_bytes": 0,
+              "rdma_read_completed_ops": 0,
+              "rdma_read_completed_bytes": 0,
+              "rdma_read_unpolled_ops": 0,
+              "rdma_read_errors": 0,
+              "seek_rdma_read_ops": 0,
+              "seek_rdma_read_bytes": 0,
+              "seek_rdma_read_completed_ops": 0,
+              "seek_rdma_read_completed_bytes": 0,
+              "next_rdma_read_ops": 0,
+              "next_rdma_read_bytes": 0,
+              "next_rdma_read_completed_ops": 0,
+              "next_rdma_read_completed_bytes": 0,
+              "value_rdma_read_ops": 0,
+              "value_rdma_read_bytes": 0,
+              "value_rdma_read_completed_ops": 0,
+              "value_rdma_read_completed_bytes": 0,
+              "table_open_rdma_read_ops": 0,
+              "table_open_rdma_read_bytes": 0,
+              "table_open_rdma_read_completed_ops": 0,
+              "table_open_rdma_read_completed_bytes": 0,
+              "other_rdma_read_ops": 0,
+              "other_rdma_read_bytes": 0,
+              "other_rdma_read_completed_ops": 0,
+              "other_rdma_read_completed_bytes": 0,
+              "sum_l0_files": 0,
+              "sum_logical_runs": 0,
+              "sum_root_child_count": 0,
+              "sum_sst_child_count": 0,
+              "sum_effective_child_count": 0,
+              "sum_effective_sst_child_count": 0,
+              "layout_samples": 0,
+              "seek_child_samples": 0,
+              "scans": 0,
+              "successful_scans": 0,
+              "failed_scans": 0,
+              "zero_read_scans": 0,
+              "rdma_read_min_bytes": null,
+              "scan_read_ops_min": null,
+              "scan_read_bytes_min": null,
+              "rdma_read_max_bytes": null,
+              "scan_read_ops_max": null,
+              "scan_read_bytes_max": null
+            },
+            "derived": {
+              "rdma_reads_per_scan": null,
+              "rdma_read_bytes_per_scan": null,
+              "rdma_bytes_per_read": null,
+              "zero_read_scan_ratio": null,
+              "phases": {
+                "seek": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "next": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "value": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "table_open": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                },
+                "other": {
+                  "ops_per_scan": null,
+                  "bytes_per_scan": null,
+                  "completed_ops_per_scan": null,
+                  "completed_bytes_per_scan": null
+                }
+              },
+              "layout_means_per_scan": {
+                "l0_files": null,
+                "logical_runs": null,
+                "root_child_count": null,
+                "sst_child_count": null,
+                "effective_child_count": null,
+                "effective_sst_child_count": null
+              }
+            },
+            "merged_csv": "/home/kvgroup/zqy/FlexComp_AE/build/CaaSLSM/runtime/20261217-114155-64f916b1/01-zipfian-update-only-t60/scan-rdma.csv"
+          }
+        },
+        "problems": [],
+        "totals": {
+          "requested_entries": 0,
+          "returned_entries": 0,
+          "rdma_read_ops": 0,
+          "rdma_read_bytes": 0,
+          "rdma_read_completed_ops": 0,
+          "rdma_read_completed_bytes": 0,
+          "rdma_read_unpolled_ops": 0,
+          "rdma_read_errors": 0,
+          "seek_rdma_read_ops": 0,
+          "seek_rdma_read_bytes": 0,
+          "seek_rdma_read_completed_ops": 0,
+          "seek_rdma_read_completed_bytes": 0,
+          "next_rdma_read_ops": 0,
+          "next_rdma_read_bytes": 0,
+          "next_rdma_read_completed_ops": 0,
+          "next_rdma_read_completed_bytes": 0,
+          "value_rdma_read_ops": 0,
+          "value_rdma_read_bytes": 0,
+          "value_rdma_read_completed_ops": 0,
+          "value_rdma_read_completed_bytes": 0,
+          "table_open_rdma_read_ops": 0,
+          "table_open_rdma_read_bytes": 0,
+          "table_open_rdma_read_completed_ops": 0,
+          "table_open_rdma_read_completed_bytes": 0,
+          "other_rdma_read_ops": 0,
+          "other_rdma_read_bytes": 0,
+          "other_rdma_read_completed_ops": 0,
+          "other_rdma_read_completed_bytes": 0,
+          "sum_l0_files": 0,
+          "sum_logical_runs": 0,
+          "sum_root_child_count": 0,
+          "sum_sst_child_count": 0,
+          "sum_effective_child_count": 0,
+          "sum_effective_sst_child_count": 0,
+          "layout_samples": 0,
+          "seek_child_samples": 0,
+          "scans": 0,
+          "successful_scans": 0,
+          "failed_scans": 0,
+          "zero_read_scans": 0,
+          "rdma_read_min_bytes": null,
+          "scan_read_ops_min": null,
+          "scan_read_bytes_min": null,
+          "rdma_read_max_bytes": null,
+          "scan_read_ops_max": null,
+          "scan_read_bytes_max": null
+        },
+        "observed_totals": {
+          "requested_entries": 0,
+          "returned_entries": 0,
+          "rdma_read_ops": 0,
+          "rdma_read_bytes": 0,
+          "rdma_read_completed_ops": 0,
+          "rdma_read_completed_bytes": 0,
+          "rdma_read_unpolled_ops": 0,
+          "rdma_read_errors": 0,
+          "seek_rdma_read_ops": 0,
+          "seek_rdma_read_bytes": 0,
+          "seek_rdma_read_completed_ops": 0,
+          "seek_rdma_read_completed_bytes": 0,
+          "next_rdma_read_ops": 0,
+          "next_rdma_read_bytes": 0,
+          "next_rdma_read_completed_ops": 0,
+          "next_rdma_read_completed_bytes": 0,
+          "value_rdma_read_ops": 0,
+          "value_rdma_read_bytes": 0,
+          "value_rdma_read_completed_ops": 0,
+          "value_rdma_read_completed_bytes": 0,
+          "table_open_rdma_read_ops": 0,
+          "table_open_rdma_read_bytes": 0,
+          "table_open_rdma_read_completed_ops": 0,
+          "table_open_rdma_read_completed_bytes": 0,
+          "other_rdma_read_ops": 0,
+          "other_rdma_read_bytes": 0,
+          "other_rdma_read_completed_ops": 0,
+          "other_rdma_read_completed_bytes": 0,
+          "sum_l0_files": 0,
+          "sum_logical_runs": 0,
+          "sum_root_child_count": 0,
+          "sum_sst_child_count": 0,
+          "sum_effective_child_count": 0,
+          "sum_effective_sst_child_count": 0,
+          "layout_samples": 0,
+          "seek_child_samples": 0,
+          "scans": 0,
+          "successful_scans": 0,
+          "failed_scans": 0,
+          "zero_read_scans": 0,
+          "rdma_read_min_bytes": null,
+          "scan_read_ops_min": null,
+          "scan_read_bytes_min": null,
+          "rdma_read_max_bytes": null,
+          "scan_read_ops_max": null,
+          "scan_read_bytes_max": null
+        },
+        "derived": {
+          "rdma_reads_per_scan": null,
+          "rdma_read_bytes_per_scan": null,
+          "rdma_bytes_per_read": null,
+          "zero_read_scan_ratio": null,
+          "phases": {
+            "seek": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "next": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "value": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "table_open": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            },
+            "other": {
+              "ops_per_scan": null,
+              "bytes_per_scan": null,
+              "completed_ops_per_scan": null,
+              "completed_bytes_per_scan": null
+            }
+          },
+          "layout_means_per_scan": {
+            "l0_files": null,
+            "logical_runs": null,
+            "root_child_count": null,
+            "sst_child_count": null,
+            "effective_child_count": null,
+            "effective_sst_child_count": null
+          }
+        },
+        "consolidation_metrics": {
+          "status": "disabled"
+        }
+      }
+    }
+  ],
+  "cleanup_complete": true
+}

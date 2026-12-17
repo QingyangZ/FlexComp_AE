@@ -1,0 +1,122 @@
+{
+  "insert-only": {
+    "RocksDB": {
+      "throughput_mops": 9.45466,
+      "latency_us": 26.913674999999998,
+      "measurement_stage": "RUN",
+      "source_workload": "insert-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/RocksDB/insert-only/summary.json"
+    },
+    "dLSM": {
+      "throughput_mops": 9.36955,
+      "latency_us": 26.6628,
+      "measurement_stage": "RUN",
+      "source_workload": "insert-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/dLSM/insert-only/summary.json"
+    },
+    "CaaSLSM": {
+      "throughput_mops": 8.72885,
+      "latency_us": 28.921425,
+      "measurement_stage": "RUN",
+      "source_workload": "insert-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/CaaSLSM/insert-only/summary.json"
+    },
+    "FlexComp": {
+      "throughput_mops": 11.16853,
+      "latency_us": 22.043575,
+      "measurement_stage": "RUN",
+      "source_workload": "insert-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/FlexComp/insert-only/summary.json"
+    }
+  },
+  "update-only": {
+    "RocksDB": {
+      "throughput_mops": 5.7650559999999995,
+      "latency_us": 43.422925,
+      "measurement_stage": "RUN",
+      "source_workload": "update-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/RocksDB/update-only/summary.json"
+    },
+    "dLSM": {
+      "throughput_mops": 0.536299,
+      "latency_us": 420.32675,
+      "measurement_stage": "RUN",
+      "source_workload": "update-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/dLSM/update-only/summary.json"
+    },
+    "CaaSLSM": {
+      "throughput_mops": 6.691879999999999,
+      "latency_us": 36.997175,
+      "measurement_stage": "RUN",
+      "source_workload": "update-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/CaaSLSM/update-only/summary.json"
+    },
+    "FlexComp": {
+      "throughput_mops": 22.30705,
+      "latency_us": 11.399955,
+      "measurement_stage": "RUN",
+      "source_workload": "update-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/FlexComp/update-only/summary.json"
+    }
+  },
+  "read-only": {
+    "RocksDB": {
+      "throughput_mops": 7.59676,
+      "latency_us": 31.613075000000006,
+      "measurement_stage": "RUN",
+      "source_workload": "read-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/RocksDB/read-only/summary.json"
+    },
+    "dLSM": {
+      "throughput_mops": 1.1831669999999999,
+      "latency_us": 183.2675,
+      "measurement_stage": "RUN",
+      "source_workload": "read-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/dLSM/read-only/summary.json"
+    },
+    "CaaSLSM": {
+      "throughput_mops": 8.91882,
+      "latency_us": 27.03695,
+      "measurement_stage": "RUN",
+      "source_workload": "read-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/CaaSLSM/read-only/summary.json"
+    },
+    "FlexComp": {
+      "throughput_mops": 11.508890000000001,
+      "latency_us": 25.542099999999998,
+      "measurement_stage": "RUN",
+      "source_workload": "read-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/FlexComp/read-only/summary.json"
+    }
+  },
+  "scan-only": {
+    "RocksDB": {
+      "throughput_mops": 0.1417943,
+      "latency_us": 1792.45,
+      "measurement_stage": "RUN",
+      "source_workload": "scan-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/RocksDB/scan-only/summary.json"
+    },
+    "dLSM": {
+      "throughput_mops": 0.0738741,
+      "latency_us": 2939.5325000000003,
+      "measurement_stage": "RUN",
+      "source_workload": "scan-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/dLSM/scan-only/summary.json"
+    },
+    "CaaSLSM": {
+      "throughput_mops": 0.15583740000000001,
+      "latency_us": 1625.57,
+      "measurement_stage": "RUN",
+      "source_workload": "scan-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/CaaSLSM/scan-only/summary.json"
+    },
+    "FlexComp": {
+      "throughput_mops": 0.3550497,
+      "latency_us": 658.3815000000001,
+      "measurement_stage": "RUN",
+      "source_workload": "scan-only",
+      "source_summary": "/home/kvgroup/zqy/FlexComp_AE/reference/operations/FlexComp/scan-only/summary.json"
+    }
+  }
+}

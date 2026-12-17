@@ -30,10 +30,10 @@ NODES = ("skv-node6", "skv-node4", "skv-node3", "skv-node7")
 CONTROLLER = "skv-node7"
 MEMORY_NODE = "skv-node2"
 CONNECTION = "10.0.0.66 10.0.0.64 10.0.0.63 10.0.0.67\n10.0.0.62\n"
-CASE = "01-zipfian-update-only-t4"
+CASE = "01-zipfian-update-only-t5"
 DURATION = 1800
 SECOND_WORKLOADS = ("insert-only", "update-only", "read-only", "scan-only")
-SECOND_RUN_WORKLOADS = ("update-only", "read-only", "scan-only")
+SECOND_RUN_WORKLOADS = SECOND_WORKLOADS
 SSH = ("ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
        "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no")
 ENV_KEYS = {
@@ -337,6 +337,7 @@ def run_second(output, systems):
                            "distributions": ["zipfian"], "preload": 100000000,
                            "transactions": 100000000,
                            "transactions_by_workload": {
+                               "insert-only": 80000000,
                                "update-only": 100000000,
                                "read-only": 100000000,
                                "scan-only": 1000000,
@@ -356,10 +357,6 @@ def run_second(output, systems):
             client_rows = next(iter(run_summary["cases"]))["clients"].values()
             if len([row for row in client_rows if row.get("run_mops") is not None]) != len(NODES):
                 raise RuntimeError(f"Missing final throughput/latency results for {name} {workload}")
-            if workload == "read-only" and any(
-                    row.get("load_mops") is None or row.get("load_avg_latency_us") is None
-                    for row in run_summary["cases"][0]["clients"].values()):
-                raise RuntimeError(f"Missing LOAD throughput/latency results for {name}")
             print(f"Completed {name} {workload}", flush=True)
 
     plot_finite(output, output / "throughput-latency-2x2.pdf")
@@ -514,8 +511,8 @@ def finite_stats(data_dir):
     stats = {workload: {} for workload in SECOND_WORKLOADS}
     for name in VARIANTS:
         for workload in SECOND_WORKLOADS:
-            source_workload = "read-only" if workload == "insert-only" else workload
-            stage = "load" if workload == "insert-only" else "run"
+            source_workload = workload
+            stage = "run"
             summary_file = data_dir / name / source_workload / "summary.json"
             summary = json.loads(summary_file.read_text())
             case = summary["cases"][0]
@@ -567,7 +564,7 @@ def plot_finite(data_dir, output):
             bars_by_system.append(ax.bar(positions + (index - 1.5) * width, values,
                                          width=width, color=colors[index], label=labels[index]))
         ax.set_ylabel(ylabel, fontsize=16)
-        ax.set_xticks(positions, ["Insert (LOAD)", "Update", "Read", "Scan"])
+        ax.set_xticks(positions, ["Insert", "Update", "Read", "Scan"])
         ax.tick_params(axis="x", labelsize=12)
         ax.tick_params(axis="y", labelsize=12)
         ax.grid(axis="y", color="#d8e1e8", linewidth=0.6)
@@ -609,7 +606,7 @@ def plot_finite(data_dir, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "run", "plot", "second", "all"))
+    parser.add_argument("command", choices=("build", "run", "plot", "plot-second", "second", "all"))
     parser.add_argument("--output", type=Path,
                         help="new results directory for run/all, results directory for plot")
     parser.add_argument("--jobs", type=int, default=8)
@@ -626,6 +623,10 @@ def main():
             plot(directory, directory / "throughput-total-2x2.pdf")
         else:
             plot(HERE / "reference", HERE / "throughput-total-2x2.pdf")
+        return
+    if args.command == "plot-second":
+        directory = (args.output or HERE / "reference" / "operations").resolve()
+        plot_finite(directory, directory / "throughput-latency-2x2.pdf")
         return
     if args.command == "second":
         if args.systems:
